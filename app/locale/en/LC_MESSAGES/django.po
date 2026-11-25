@@ -476,11 +476,11 @@ msgstr "Public Soundboards"
 msgid "view.publicFavorite.title"
 msgstr "Favorite Soundboards"
 
-#: main/interface/ui/controller/public/publicViews.py:197
+#: main/interface/ui/controller/public/publicViews.py:219
 msgid "view.favoriteUpdate.error.not_found"
 msgstr "SoundBoard not found."
 
-#: main/interface/ui/controller/public/publicViews.py:214
+#: main/interface/ui/controller/public/publicViews.py:236
 msgid "view.favoriteUpdate.error.favorite_not_found"
 msgstr "Favorite not found."
 
