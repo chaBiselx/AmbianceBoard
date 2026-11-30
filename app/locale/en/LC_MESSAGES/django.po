@@ -1020,7 +1020,7 @@ msgstr "Ask a question"
 #: main/interface/ui/templates/Html/General/home.html:184
 #: main/interface/ui/templates/Html/partial/structure/footer/footer.html:19
 msgid "feedback.link"
-msgstr ""
+msgstr "Share feedback"
 
 #: main/interface/ui/templates/Html/General/general_pricing.html:10
 msgid "template.pricing.title"
