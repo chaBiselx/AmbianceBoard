@@ -15,6 +15,7 @@ import ConsoleTesteur from '@/modules/General/ConsoleTesteur';
 import { MusicElementDTO } from '@/modules/MusicElementFactory';
 import { IAudioAdapter } from '@/modules/Audio/IAudioAdapter';
 import SoundEventBus from '@/modules/Script/SoundEventBus';
+import { StartPositionStrategySelector } from '@/modules/StartPositionStrategy';
 
 
 
@@ -32,6 +33,9 @@ class MusicElement {
     private readonly metadataAbort = new AbortController();
     private static readonly ENDED_CLEANUP_DELAY_MS = 35;
     private readonly audioAdapter: IAudioAdapter;
+    private startPositionMode = 'DISABLED';
+    private startPositionMin = 0;
+    private startPositionMax = 0;
     idPlaylist: string = '';
     playlistType: string = '';
     defaultVolume: number | null = null;
@@ -125,7 +129,9 @@ class MusicElement {
         this.idPlaylist = dto.idPlaylist;
         this.playlistLoop = dto.playlistLoop;
         this.delay = dto.delay;
-        this.startPositionSeconds = dto.startPositionSeconds;
+        this.startPositionMode = dto.startPositionMode ?? 'DISABLED';
+        this.startPositionMin = dto.startPositionMin ?? 0;
+        this.startPositionMax = dto.startPositionMax ?? 0;
         this.baseUrl = dto.baseUrl;
         this.durationRemainingTriggerNextMusic = dto.durationRemainingTriggerNextMusic;
         this.fadeOffOnStopDuration = dto.fadeOffOnStopDuration;
@@ -292,25 +298,18 @@ class MusicElement {
     }
 
     private applyStartPosition(): void {
-        if (this.startPositionSeconds <= 0) {
-            return;
-        }
-
-        const seekToStartPosition = () => {
+        if (this.startPositionMode !== 'PERCENT' && this.startPositionMode !== 'TIME') return;
+        const apply = () => {
+            if (this.disposed || this.removed) return;
             const duration = this.audioAdapter.getDuration();
-            if (!Number.isFinite(duration)) {
-                return;
-            }
-            const position = duration <= this.startPositionSeconds ? 0 : this.startPositionSeconds;
-            this.audioAdapter.setCurrentTime(position);
+            if (!Number.isFinite(duration) || duration <= 0) return;
+            const startTime = StartPositionStrategySelector.select(this.startPositionMode)
+                .calculate(duration, this.startPositionMin, this.startPositionMax);
+            if (startTime !== null) this.audioAdapter.setCurrentTime(startTime);
         };
 
-        if (this.audioAdapter.getReadyState() >= 1) {
-            seekToStartPosition();
-            return;
-        }
-
-        this.audioAdapter.addEventListener('loadedmetadata', seekToStartPosition, { once: true });
+        if (this.audioAdapter.getReadyState() >= 1) apply();
+        else this.listen('loadedmetadata', apply, { once: true });
     }
 
     private disactiveButtonPlaylist() {

@@ -25,6 +25,9 @@ class PlaylistForm(BootstrapFormMixin, forms.ModelForm):
             'is_copiable',
             'useSpecificDelay',
             'maxDelay',
+            'start_position_mode',
+            'start_position_min',
+            'start_position_max',
             'fadeIn',
             'fadeOut',
             'playlist_tags',
@@ -99,6 +102,12 @@ class PlaylistForm(BootstrapFormMixin, forms.ModelForm):
         max_value=3600,
         initial=0
     )
+    start_position_mode = forms.ChoiceField(
+        label=_('Start position mode'), choices=Playlist.start_position_mode.field.choices,
+        required=False, initial='DISABLED',
+    )
+    start_position_min = forms.IntegerField(label=_('Start position minimum'), min_value=0, required=False, initial=0)
+    start_position_max = forms.IntegerField(label=_('Start position maximum'), min_value=0, required=False, initial=0)
     fadeIn = forms.ChoiceField(
         label=_('form.playlist.fade_in.label'),
         choices=FadePlaylistEnum.convert_to_choices(),
@@ -118,6 +127,15 @@ class PlaylistForm(BootstrapFormMixin, forms.ModelForm):
         label=_('form.playlist.tags.label'),
         help_text=_('form.playlist.tags.helptext')
     )
+
+    def clean_start_position_mode(self):
+        return self.cleaned_data.get('start_position_mode') or 'DISABLED'
+
+    def clean_start_position_min(self):
+        return self.cleaned_data.get('start_position_min') or 0
+
+    def clean_start_position_max(self):
+        return self.cleaned_data.get('start_position_max') or 0
     
     def clean_icon(self):
         if self.cleaned_data.get('clear_icon'):

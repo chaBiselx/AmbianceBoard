@@ -110,7 +110,9 @@ const createDto = (overrides: Partial<MusicElementDTO> = {}): MusicElementDTO =>
     idPlaylist: 'playlist-1',
     playlistLoop: false,
     delay: 0,
-    startPositionSeconds: 0,
+    startPositionMode: 'DISABLED',
+    startPositionMin: 0,
+    startPositionMax: 0,
     baseUrl: '/audio/current',
     durationRemainingTriggerNextMusic: 0,
     fadeOffOnStop: false,
@@ -198,52 +200,42 @@ describe('MusicElement', () => {
         expect(musicMocks.emit).toHaveBeenCalledWith('music:ended', { playlistId: 'playlist-1', token: 'token-1' });
     });
 
-    it('starts at the configured position before playback', () => {
+    it('selects a random percentage within the configured range', () => {
         const { adapter } = createAudioAdapter();
-        adapter.getDuration = vi.fn(() => 200);
-        const element = new MusicElement(adapter, createDto({ startPositionSeconds: 30 }));
+        vi.spyOn(Math, 'random').mockReturnValue(0.5);
+        new MusicElement(adapter, createDto({ startPositionMode: 'PERCENT', startPositionMin: 20, startPositionMax: 80 })).play();
+        expect(adapter.setCurrentTime).toHaveBeenCalledWith(50);
+        vi.restoreAllMocks();
+    });
 
-        element.play();
+    it('caps percentage strategy at 80 percent', () => {
+        const { adapter } = createAudioAdapter();
+        vi.spyOn(Math, 'random').mockReturnValue(0.5);
+        new MusicElement(adapter, createDto({ startPositionMode: 'PERCENT', startPositionMin: 0, startPositionMax: 100 })).play();
+        expect(adapter.setCurrentTime).toHaveBeenCalledWith(40);
+        vi.restoreAllMocks();
+    });
 
+    it('caps the time range to the track duration after metadata loads', () => {
+        const { adapter, trigger } = createAudioAdapter();
+        adapter.getReadyState = vi.fn(() => 0);
+        adapter.getDuration = vi.fn(() => 40);
+        vi.spyOn(Math, 'random').mockReturnValue(0.5);
+        new MusicElement(adapter, createDto({ startPositionMode: 'TIME', startPositionMin: 20, startPositionMax: 100 })).play();
+        expect(adapter.setCurrentTime).not.toHaveBeenCalled();
+        trigger('loadedmetadata');
         expect(adapter.setCurrentTime).toHaveBeenCalledWith(30);
-        expect(adapter.setCurrentTime.mock.invocationCallOrder[0]).toBeLessThan(adapter.play.mock.invocationCallOrder[0]);
+        vi.restoreAllMocks();
     });
 
-    it('starts short tracks from the beginning', () => {
-        const { adapter } = createAudioAdapter();
-        adapter.getDuration = vi.fn(() => 90);
-        const element = new MusicElement(adapter, createDto({ startPositionSeconds: 135 }));
-
-        element.play();
-
-        expect(adapter.setCurrentTime).toHaveBeenCalledWith(0);
-    });
-
-    it('clamps the start position after metadata loads for a short track', () => {
+    it('does not seek when start position is disabled or duration is unknown', () => {
         const { adapter, trigger } = createAudioAdapter();
+        new MusicElement(adapter, createDto()).play();
         adapter.getReadyState = vi.fn(() => 0);
-        adapter.getDuration = vi.fn(() => 90);
-        const element = new MusicElement(adapter, createDto({ startPositionSeconds: 135 }));
-
-        element.play();
-        expect(adapter.setCurrentTime).not.toHaveBeenCalled();
+        adapter.getDuration = vi.fn(() => Infinity);
+        new MusicElement(adapter, createDto({ startPositionMode: 'TIME', startPositionMax: 20 })).play();
         trigger('loadedmetadata');
-
-        expect(adapter.setCurrentTime).toHaveBeenCalledOnce();
-        expect(adapter.setCurrentTime).toHaveBeenCalledWith(0);
-    });
-
-    it('does not seek when the track duration is unknown', () => {
-        const { adapter, trigger } = createAudioAdapter();
-        adapter.getReadyState = vi.fn(() => 0);
-        adapter.getDuration = vi.fn(() => Number.POSITIVE_INFINITY);
-        const element = new MusicElement(adapter, createDto({ startPositionSeconds: 135 }));
-
-        element.play();
-        trigger('loadedmetadata');
-
         expect(adapter.setCurrentTime).not.toHaveBeenCalled();
-        expect(adapter.play).toHaveBeenCalledOnce();
     });
 
     it('handles an aborted pending play when audio is removed and allows another track to play', async () => {

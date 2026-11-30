@@ -103,6 +103,14 @@
                                                     <div class="col-sm-12 col-md-12 delay_form">
                                                         {{ form.maxDelay.label_tag }} <span class="text-info info-bulle" data-bs-toggle="tooltip" data-bs-title="{% trans 'template.playlist_create.tooltip.max_delay' %}">ⓘ</span><br /> {{ form.maxDelay }}
                                                     </div>
+                                                    {% for field in form %}
+                                                    {% if field.name == 'start_position_mode' or field.name == 'start_position_min' or field.name == 'start_position_max' %}
+                                                    <div class="col-sm-12 col-md-4">
+                                                        {{ field.label_tag }}<br />{{ field }}
+                                                        {% for error in field.errors %}<div class="text-danger">{{ error }}</div>{% endfor %}
+                                                    </div>
+                                                    {% endif %}
+                                                    {% endfor %}
                                                     <div class="col-sm-12 col-md-6">
                                                         {{ form.fadeIn.label_tag }} <span class="text-info info-bulle" data-bs-toggle="tooltip" data-bs-title="{% trans 'template.playlist_create.tooltip.fade_in' %}">ⓘ</span><br />
                                                         {{ form.fadeIn }}
@@ -191,7 +199,7 @@
                     {{ form.instance | applys_playlist_content}}
                     {% endif %}
                 </div>
-                
+       
             </div>
         </div>
 

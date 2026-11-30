@@ -63,17 +63,13 @@ class PlaylistDataService:
         Returns:
             Dict[str, Any]: Dictionnaire avec le démarrage décalé configuré
         """
-        if(playlist.typePlaylist == PlaylistTypeEnum.PLAYLIST_TYPE_INSTANT.name):
-            return data
-
-
-        # start_position_enabled = getattr(playlist, 'startPositionEnabled', FadePlaylistEnum.DEFAULT.name)
-        # start_position_seconds = getattr(playlist, 'startPositionSeconds', FadePlaylistEnum.DEFAULT.name)
-        start_position_enabled = True
-        start_position_seconds = 30
-
-        start_position_seconds = 0 if not start_position_enabled else start_position_seconds
-        data['start-position-seconds'] = start_position_seconds
+        mode = getattr(playlist, 'start_position_mode', 'DISABLED')
+        is_instant = playlist.typePlaylist == PlaylistTypeEnum.PLAYLIST_TYPE_INSTANT.name
+        if is_instant:
+            mode = 'DISABLED'
+        data['start-position-mode'] = mode
+        data['start-position-min'] = 0 if is_instant else getattr(playlist, 'start_position_min', 0)
+        data['start-position-max'] = 0 if is_instant else getattr(playlist, 'start_position_max', 0)
         return data
     
     def _apply_fade_override(self, data: Dict[str, Any], playlist: Any, fade_type: str) -> Dict[str, Any]:
