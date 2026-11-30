@@ -3,7 +3,7 @@ Test d'intégration pour la route: home (/)
 """
 import re
 
-from django.test import TestCase, Client, tag
+from django.test import TestCase, Client, override_settings, tag
 from django.urls import reverse
 
 from main.architecture.persistence.models.Playlist import Playlist
@@ -68,6 +68,35 @@ class HomeRouteTest(TestCase):
 
         self.assertContains(response, 'Bring your adventures to life.')
         self.assertContains(response, 'Try a soundscape')
+
+    def test_feedback_link_is_available_on_home_and_footer_in_both_languages(self):
+        for language, label in [('fr', 'Donner son avis'), ('en', 'Share feedback')]:
+            with self.subTest(language=language):
+                response = self.client.get(reverse('home'), HTTP_ACCEPT_LANGUAGE=language)
+
+                self.assertContains(response, 'href="https://ambianceboard.userjot.com/"', count=2)
+                self.assertContains(response, label, count=2)
+
+    @override_settings(USERJOT_ROADMAP_URL='https://example.com/feedback-management')
+    def test_feedback_management_link_is_only_visible_to_superusers(self):
+        roadmap_url = 'https://example.com/feedback-management'
+        self.assertNotContains(self.client.get(reverse('home')), roadmap_url)
+
+        user = User.objects.create_user(username='feedback-user', password='pw', is_staff=True)
+        self.client.force_login(user)
+        self.assertNotContains(self.client.get(reverse('home')), roadmap_url)
+
+        user.is_superuser = True
+        user.save(update_fields=['is_superuser'])
+        self.assertContains(self.client.get(reverse('home')), roadmap_url, count=1)
+
+    @override_settings(USERJOT_ROADMAP_URL='')
+    def test_feedback_management_link_is_hidden_when_not_configured(self):
+        user = User.objects.create_user(username='feedback-admin', password='pw', is_superuser=True)
+        self.client.force_login(user)
+
+        response = self.client.get(reverse('home'), HTTP_ACCEPT_LANGUAGE='en')
+        self.assertNotContains(response, 'Manage feedback')
 
     def test_home_exposes_community_copyable_playlist_and_track_counts(self):
         owner = User.objects.create_user(username='community-owner', password='pw')

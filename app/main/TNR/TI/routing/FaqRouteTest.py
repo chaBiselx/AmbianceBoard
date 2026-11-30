@@ -22,3 +22,8 @@ class FaqRouteTest(TestCase):
         """Test que la route faq utilise le bon template"""
         response = self.client.get(reverse('faq'))
         self.assertTemplateUsed(response, 'Html/General/faq.html')
+
+    def test_feedback_link_is_available_on_faq_and_footer(self):
+        response = self.client.get(reverse('faq'))
+
+        self.assertContains(response, 'href="https://ambianceboard.userjot.com/"', count=2)

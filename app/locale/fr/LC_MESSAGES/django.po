@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AmbianceBoard\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 19:55+0000\n"
+"POT-Creation-Date: 2026-11-30 11:44+0000\n"
 "PO-Revision-Date: 2025-11-17 15:45+0000\n"
 "Last-Translator: AmbianceBoard Team\n"
 "Language-Team: French\n"
@@ -1031,6 +1031,12 @@ msgstr "Créer un compte gratuitement"
 msgid "faq.cta.ask_question"
 msgstr "Poser une question"
 
+#: main/interface/ui/templates/Html/General/faq.html:61
+#: main/interface/ui/templates/Html/General/home.html:184
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:19
+msgid "feedback.link"
+msgstr "Donner son avis"
+
 #: main/interface/ui/templates/Html/General/general_pricing.html:10
 msgid "template.pricing.title"
 msgstr "Nos Formules"
@@ -1357,7 +1363,7 @@ msgstr "Une idée ou un souci ?"
 msgid "template.home.footer.contact"
 msgstr "Contactez-nous"
 
-#: main/interface/ui/templates/Html/General/home.html:184
+#: main/interface/ui/templates/Html/General/home.html:185
 msgid "template.home.footer.donate"
 msgstr "Soutenir le projet"
 
@@ -1690,6 +1696,24 @@ msgstr "Fondu de sortie (Fade Out)"
 msgid "template.playlist_describe_type.fade_out_duration"
 msgstr "Durée du fondu de sortie (Fade Out)"
 
+#: main/interface/ui/templates/Html/Playlist/modal/playlist_preview.html:4
+#: main/interface/ui/templates/Html/Playlist/modal/playlist_preview.html:31
+msgid "template.playlist_preview.idle"
+msgstr "À l'arrêt"
+
+#: main/interface/ui/templates/Html/Playlist/modal/playlist_preview.html:5
+msgid "template.playlist_preview.waiting"
+msgstr "En attente de la piste suivante…"
+
+#: main/interface/ui/templates/Html/Playlist/modal/playlist_preview.html:6
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:210
+msgid "template.playlist_preview.error"
+msgstr "La prévisualisation est indisponible. Réessayez."
+
+#: main/interface/ui/templates/Html/Playlist/modal/playlist_preview.html:24
+msgid "template.playlist_preview.volume"
+msgstr "Volume"
+
 #: main/interface/ui/templates/Html/Playlist/playlist_copiable.html:17
 #: main/interface/ui/templates/Html/Playlist/playlist_read_all.html:6
 msgid "template.playlist_read_all.page_title"
@@ -1861,74 +1885,82 @@ msgstr "Modifier"
 msgid "template.playlist_create.button.create"
 msgstr "Créer"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:205
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:209
+msgid "template.playlist_preview.title"
+msgstr "Test de la playlist"
+
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:216
+msgid "template.playlist_preview.button"
+msgstr "Tester la playlist"
+
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:219
 msgid "template.playlist_create.tracks.title"
 msgstr "Musiques"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:213
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:227
 msgid "template.playlist_create.tooltip.add_local_file"
 msgstr "Ajouter un fichier audio local (MP3, WAV, etc.) à la playlist"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:213
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:227
 msgid "template.playlist_create.button.add_file"
 msgstr "Ajouter fichier"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:217
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:231
 msgid "template.playlist_create.tooltip.add_external_link"
 msgstr ""
 "Ajouter un lien vers une source audio externe (Fichier, Flux Audio, etc.)"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:217
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:231
 msgid "template.playlist_create.button.add_link"
 msgstr "Ajouter lien"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:228
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:234
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:242
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:248
 msgid "template.playlist_create.button.edit_track"
 msgstr "Modifier"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:229
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:235
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:243
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:249
 msgid "template.playlist_create.button.delete_track"
 msgstr "Supprimer"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:260
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:273
 msgid "template.playlist_create.report_labels.title"
 msgstr "Signaler des labels incorrects"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:261
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:274
 msgid "template.playlist_create.report_labels.description"
 msgstr "Sélectionnez les labels qui ne correspondent pas à cette piste."
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:262
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:275
 msgid "template.playlist_create.report_labels.submit"
 msgstr "Envoyer le signalement"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:263
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:276
 msgid "template.playlist_create.report_labels.cancel"
 msgstr "Annuler"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:264
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:277
 msgid "template.playlist_create.report_labels.select_one"
 msgstr "Sélectionnez au moins un label."
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:265
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:278
 msgid "template.playlist_create.report_labels.success"
 msgstr "Merci, votre signalement a été envoyé au support."
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:266
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:279
 msgid "template.playlist_create.report_labels.error"
 msgstr "Impossible d’envoyer le signalement. Réessayez plus tard."
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:267
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:280
 msgid "template.playlist_create.report_labels.button"
 msgstr "Signaler"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:273
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:286
 msgid "template.playlist_create.track_labeling_pending"
 msgstr "Labellisation prochaine"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:293
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:306
 msgid "template.playlist_create.button.new_playlist"
 msgstr "Créer une nouvelle playlist"
 
@@ -2487,19 +2519,19 @@ msgstr "Tarification"
 msgid "template.footer.support"
 msgstr "Contact"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:26
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:28
 msgid "template.footer.social.discord"
 msgstr "Rejoindre AmbianceBoard sur Discord"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:29
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:31
 msgid "template.footer.social.youtube"
 msgstr "Voir AmbianceBoard sur YouTube"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:32
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:34
 msgid "template.footer.social.instagram"
 msgstr "Rejoindre AmbianceBoard sur instagram"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:37
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:39
 msgid "template.footer.social.github"
 msgstr "Consulter AmbianceBoard sur GitHub"
 
@@ -2582,11 +2614,15 @@ msgid "template.nav.user.manager"
 msgstr "Manager"
 
 #: main/interface/ui/templates/Html/partial/structure/navbar/navbar_dropdown_user.html:32
+msgid "feedback.admin_roadmap"
+msgstr "Gestion des retours"
+
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar_dropdown_user.html:33
 msgid "template.nav.user.superadmin"
 msgstr "Superadmin"
 
-#: main/interface/ui/templates/Html/partial/structure/utils/message.html:14
 #: main/interface/ui/templates/Html/partial/structure/utils/modal.html:8
+#: main/interface/ui/templates/Html/partial/structure/utils/notification.html:8
 msgid "template.common.close"
 msgstr "Close"
 
@@ -2611,6 +2647,9 @@ msgstr "Continuer"
 #: main/interface/ui/templates/socialaccount/login.html:20
 msgid "template.social.google.back"
 msgstr "Retour"
+
+#~ msgid "template.playlist_preview.unavailable"
+#~ msgstr "Enregistrez la playlist et ajoutez au moins une piste."
 
 #~ msgid "template.home.community.title"
 #~ msgstr "Les sons de la communauté, prêts à jouer"
