@@ -4,10 +4,10 @@
     <div class="container-fluid">
 
         <div class="row pt-1 pt-md-3 border-top">
-            <div class="col-12 col-md-6 text-center text-md-start mb-1 mb-md-3">
+            <div class="col-12 col-md-4 text-center text-md-start mb-1 mb-md-3">
                 <p class="mb-0">© <span id="copyright-year">{% now "Y" %}</span> Ambiance Soundboard. Tous droits réservés.</p>
             </div>
-            <div class="col-12 col-md-3 text-center mb-1 mb-md-3">
+            <div class="col-12 col-md-4 text-center mb-1 mb-md-3">
                 <a href="{% url 'legalNotice' %}" class="footer-link url_link">{% trans "template.footer.legal_notice" %}</a>
                 <span>|</span>
                 <a href="{% url 'faq' %}" class="footer-link url_link">FAQ</a>
@@ -18,7 +18,7 @@
                 <span>|</span>
                 <a href="https://ambianceboard.userjot.com/" class="footer-link url_link">{% trans "feedback.link" %}</a>
             </div>
-            <div class="col-12 col-md-3 text-center text-md-end mb-1 mb-md-3">
+            <div class="col-12 col-md-4 text-center text-md-end mb-1 mb-md-3">
                 <div class="d-flex justify-content-center justify-content-md-end gap-3" data-shepherd="footer-social-network">
                     {% if request.user.isBetaTester %}
                     <button id="showLoggerBetaTest" class="footer-link url_link beta-test">

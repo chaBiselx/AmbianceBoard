@@ -690,6 +690,11 @@ Fiabilité & Confiance
 - Montée de version de la base de données pour des raison de performance et de sécurité
 
 
+### 0.6.1 - 2026/12 :
+Nouveautés
+- Ajout de lien permanent vers le site de feedback 
+
+
 ### X.Y.Z - Date
 Chaque future version utilisera ce format simple :
 Sécurité
