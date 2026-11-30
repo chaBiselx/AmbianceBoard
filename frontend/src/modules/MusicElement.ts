@@ -48,7 +48,6 @@ class MusicElement {
     playlistLoop: boolean = false;
     fadeOutDuration: number = 0;
     delay: number = 0;
-    private startPositionSeconds: number = 0;
     butonPlaylistToken: string | null = null;
     fadeInGoing: boolean = false;
     baseUrl: string = ''; // url of playlist to stream music
