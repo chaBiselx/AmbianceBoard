@@ -693,6 +693,7 @@ Fiabilité & Confiance
 ### 0.6.1 - 2026/12 :
 Nouveautés
 - Ajout de lien permanent vers le site de feedback 
+- Ajout d'un nouveau systeme de personnalisation afin de pouvoir commencer en cours
 
 Corrections
 - Correction d'un bug sur le dashboard pour le manager sur la selection de la période

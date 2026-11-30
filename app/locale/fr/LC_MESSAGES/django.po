@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AmbianceBoard\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 14:20+0000\n"
+"POT-Creation-Date: 2026-11-30 20:21+0000\n"
 "PO-Revision-Date: 2025-11-17 15:45+0000\n"
 "Last-Translator: AmbianceBoard Team\n"
 "Language-Team: French\n"
@@ -120,27 +120,15 @@ msgstr "Nouvelle proposition de playlist"
 msgid "template.email.user.tier_expiration.subject"
 msgstr "Avertissement d'expiration de votre tier"
 
-#: main/architecture/persistence/models/Playlist.py:56
-msgid "Disabled"
-msgstr "Désactivé"
-
-#: main/architecture/persistence/models/Playlist.py:57
-msgid "Percentage"
-msgstr "Pourcentage"
-
-#: main/architecture/persistence/models/Playlist.py:58
-msgid "Time (seconds)"
-msgstr "Temps (secondes)"
-
-#: main/architecture/persistence/models/Playlist.py:217
+#: main/architecture/persistence/models/Playlist.py:218
 msgid "Instant playlists cannot use a start position."
 msgstr "Les playlists Instant ne peuvent pas avoir de position de départ."
 
-#: main/architecture/persistence/models/Playlist.py:220
+#: main/architecture/persistence/models/Playlist.py:221
 msgid "The minimum must not exceed the maximum."
 msgstr "La valeur minimale ne peut pas dépasser la valeur maximale."
 
-#: main/architecture/persistence/models/Playlist.py:222
+#: main/architecture/persistence/models/Playlist.py:223
 msgid "The maximum percentage is 80%."
 msgstr "Le pourcentage maximal est de 80 %."
 
@@ -518,100 +506,100 @@ msgstr "SoundBoard introuvable."
 msgid "view.favoriteUpdate.error.favorite_not_found"
 msgstr "Favori introuvable."
 
-#: main/interface/ui/forms/private/PlaylistForm.py:59
+#: main/interface/ui/forms/private/PlaylistForm.py:60
 msgid "form.playlist.icon.choose_new_file"
 msgstr "Choisissez un nouveau fichier"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:60
+#: main/interface/ui/forms/private/PlaylistForm.py:61
 msgid "form.playlist.icon.already_selected"
 msgstr "Image déjà choisie"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:60
+#: main/interface/ui/forms/private/PlaylistForm.py:61
 msgid "form.playlist.icon.view"
 msgstr "Voir"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:64
+#: main/interface/ui/forms/private/PlaylistForm.py:65
 msgid "form.playlist.name.label"
 msgstr "Nom du bouton"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:69
+#: main/interface/ui/forms/private/PlaylistForm.py:70
 msgid "form.playlist.type.label"
 msgstr "Type de playlist"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:73
+#: main/interface/ui/forms/private/PlaylistForm.py:74
 msgid "form.playlist.specific_color.label"
 msgstr ""
 "Utiliser une couleur personnaliséeCochez pour personnaliser les couleurs de "
 "cette playlist, sinon les couleurs par défaut de l'utilisateur seront "
 "utilisées"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:75
+#: main/interface/ui/forms/private/PlaylistForm.py:76
 msgid "form.playlist.background_color.label"
 msgstr "Couleur du background"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:80
+#: main/interface/ui/forms/private/PlaylistForm.py:81
 msgid "form.playlist.text_color.label"
 msgstr "Couleur du texte"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:85
+#: main/interface/ui/forms/private/PlaylistForm.py:86
 msgid "form.playlist.volume.label"
 msgstr "Volume"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:92
+#: main/interface/ui/forms/private/PlaylistForm.py:93
 msgid "form.playlist.icon.label"
 msgstr "Icône de la playlist"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:96
+#: main/interface/ui/forms/private/PlaylistForm.py:97
 msgid "form.playlist.copiable.label"
 msgstr "Copiable par les autres utilisateurs"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:97
+#: main/interface/ui/forms/private/PlaylistForm.py:98
 msgid "form.playlist.delete_icon.label"
 msgstr "Supprimer le fichier"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:98
+#: main/interface/ui/forms/private/PlaylistForm.py:99
 msgid "form.playlist.specific_delay.label"
 msgstr ""
 "Utiliser un délai aléatoire spécifiqueCochez pour activer un délai "
 "personnalisé entre les pistes (uniquement pour les playlists de type Musique "
 "et Ambiant)"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:100
+#: main/interface/ui/forms/private/PlaylistForm.py:101
 msgid "form.playlist.max_delay.label"
 msgstr "Délai maximum (en secondes) avant de jouer la musique suivante"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:106
+#: main/interface/ui/forms/private/PlaylistForm.py:107
 msgid "Start position mode"
 msgstr "Mode de position de départ"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:109
+#: main/interface/ui/forms/private/PlaylistForm.py:110
 msgid "Start position minimum"
 msgstr "Position de départ minimale"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:110
+#: main/interface/ui/forms/private/PlaylistForm.py:111
 msgid "Start position maximum"
 msgstr "Position de départ maximale"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:112
+#: main/interface/ui/forms/private/PlaylistForm.py:113
 msgid "form.playlist.fade_in.label"
 msgstr "Fondu d'entrée (Fade In)"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:118
+#: main/interface/ui/forms/private/PlaylistForm.py:119
 msgid "form.playlist.fade_out.label"
 msgstr "Fondu de sortie (Fade Out)"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:127
+#: main/interface/ui/forms/private/PlaylistForm.py:128
 msgid "form.playlist.tags.label"
 msgstr "Tags"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:128
+#: main/interface/ui/forms/private/PlaylistForm.py:129
 msgid "form.playlist.tags.helptext"
 msgstr ""
 "Sélectionnez si nécessaire des tags pour catégoriser votre playlist pour les "
 "recherchesSélectionnez si necessaires des tags pour catégoriser votre "
 "soundboard pour les recherches"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:146
+#: main/interface/ui/forms/private/PlaylistForm.py:147
 msgid "form.playlist.icon.invalid_format"
 msgstr "Seuls les fichiers image (%(extensions)s) sont autorisés."
 
@@ -1721,7 +1709,7 @@ msgid "template.playlist_preview.waiting"
 msgstr "En attente de la piste suivante…"
 
 #: main/interface/ui/templates/Html/Playlist/modal/playlist_preview.html:6
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:204
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:218
 msgid "template.playlist_preview.error"
 msgstr "La prévisualisation est indisponible. Réessayez."
 
@@ -1900,86 +1888,82 @@ msgstr "Modifier"
 msgid "template.playlist_create.button.create"
 msgstr "Créer"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:204
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:217
 msgid "template.playlist_preview.title"
 msgstr "Test de la playlist"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:205
-msgid "template.playlist_preview.unavailable"
-msgstr "Enregistrez la playlist et ajoutez au moins une piste."
-
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:206
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:224
 msgid "template.playlist_preview.button"
 msgstr "Tester la playlist"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:219
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:227
 msgid "template.playlist_create.tracks.title"
 msgstr "Musiques"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:227
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:235
 msgid "template.playlist_create.tooltip.add_local_file"
 msgstr "Ajouter un fichier audio local (MP3, WAV, etc.) à la playlist"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:227
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:235
 msgid "template.playlist_create.button.add_file"
 msgstr "Ajouter fichier"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:231
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:239
 msgid "template.playlist_create.tooltip.add_external_link"
 msgstr ""
 "Ajouter un lien vers une source audio externe (Fichier, Flux Audio, etc.)"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:231
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:239
 msgid "template.playlist_create.button.add_link"
 msgstr "Ajouter lien"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:242
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:248
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:250
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:256
 msgid "template.playlist_create.button.edit_track"
 msgstr "Modifier"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:243
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:249
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:251
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:257
 msgid "template.playlist_create.button.delete_track"
 msgstr "Supprimer"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:273
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:281
 msgid "template.playlist_create.report_labels.title"
 msgstr "Signaler des labels incorrects"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:274
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:282
 msgid "template.playlist_create.report_labels.description"
 msgstr "Sélectionnez les labels qui ne correspondent pas à cette piste."
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:275
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:283
 msgid "template.playlist_create.report_labels.submit"
 msgstr "Envoyer le signalement"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:276
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:284
 msgid "template.playlist_create.report_labels.cancel"
 msgstr "Annuler"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:277
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:285
 msgid "template.playlist_create.report_labels.select_one"
 msgstr "Sélectionnez au moins un label."
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:278
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:286
 msgid "template.playlist_create.report_labels.success"
 msgstr "Merci, votre signalement a été envoyé au support."
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:279
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:287
 msgid "template.playlist_create.report_labels.error"
 msgstr "Impossible d’envoyer le signalement. Réessayez plus tard."
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:280
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:288
 msgid "template.playlist_create.report_labels.button"
 msgstr "Signaler"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:286
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:294
 msgid "template.playlist_create.track_labeling_pending"
 msgstr "Labellisation prochaine"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:306
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:314
 msgid "template.playlist_create.button.new_playlist"
 msgstr "Créer une nouvelle playlist"
 

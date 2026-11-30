@@ -9,6 +9,7 @@ from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from main.domain.common.enum.PlaylistTypeEnum import PlaylistTypeEnum
 from main.domain.common.enum.FadePlaylistEnum import FadePlaylistEnum
+from main.domain.common.enum.StartPositionModeEnum import StartPositionModeEnum
 from main.domain.brokers.message.ReduceSizeImgMessenger import reduce_size_img
 from main.architecture.persistence.models.SoundboardPlaylist import SoundboardPlaylist
 from main.domain.common.service.DefaultColorPlaylistService import DefaultColorPlaylistService
@@ -52,11 +53,11 @@ class Playlist(models.Model):
     moderator_ban_copie = models.BooleanField(default=False, )
     useSpecificDelay = models.BooleanField(default=False, )
     maxDelay = models.IntegerField(default=0, validators=[MinValueValidator(0)])
-    start_position_mode = models.CharField(max_length=8, choices=[
-        ('DISABLED', _('Disabled')),
-        ('PERCENT', _('Percentage')),
-        ('TIME', _('Time (seconds)')),
-    ], default='DISABLED')
+    start_position_mode = models.CharField(
+        max_length=8,
+        choices=StartPositionModeEnum.convert_to_choices(),
+        default=StartPositionModeEnum.DISABLED.name,
+    )
     start_position_min = models.PositiveIntegerField(default=0)
     start_position_max = models.PositiveIntegerField(default=0)
     fadeIn = models.CharField(
@@ -210,7 +211,7 @@ class Playlist(models.Model):
         if self.pk:
             self._icon_changed = self.icon != self._icon_original
         super().clean()
-        if self.start_position_mode == 'DISABLED':
+        if self.start_position_mode == StartPositionModeEnum.DISABLED.name:
             return
         errors = {}
         if self.typePlaylist == PlaylistTypeEnum.PLAYLIST_TYPE_INSTANT.name:
@@ -218,7 +219,7 @@ class Playlist(models.Model):
         if self.start_position_min is not None and self.start_position_max is not None:
             if self.start_position_min > self.start_position_max:
                 errors['start_position_min'] = _('The minimum must not exceed the maximum.')
-            if self.start_position_mode == 'PERCENT' and self.start_position_max > 80:
+            if self.start_position_mode == StartPositionModeEnum.PERCENT.name and self.start_position_max > 80:
                 errors['start_position_max'] = _('The maximum percentage is 80%.')
         if errors:
             raise ValidationError(errors)

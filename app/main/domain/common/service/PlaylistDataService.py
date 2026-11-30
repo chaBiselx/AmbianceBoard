@@ -10,6 +10,7 @@ from main.domain.common.strategy.PlaylistStrategy import PlaylistStrategy
 from main.domain.common.enum.FadePlaylistEnum import FadePlaylistEnum
 from main.domain.common.enum.FadeEnum import FadeEnum
 from main.domain.common.enum.PlaylistTypeEnum import PlaylistTypeEnum
+from main.domain.common.enum.StartPositionModeEnum import StartPositionModeEnum
 
 
 class PlaylistDataService:
@@ -63,10 +64,10 @@ class PlaylistDataService:
         Returns:
             Dict[str, Any]: Dictionnaire avec le démarrage décalé configuré
         """
-        mode = getattr(playlist, 'start_position_mode', 'DISABLED')
+        mode = getattr(playlist, 'start_position_mode', StartPositionModeEnum.DISABLED.name)
         is_instant = playlist.typePlaylist == PlaylistTypeEnum.PLAYLIST_TYPE_INSTANT.name
         if is_instant:
-            mode = 'DISABLED'
+            mode = StartPositionModeEnum.DISABLED.name
         data['start-position-mode'] = mode
         data['start-position-min'] = 0 if is_instant else getattr(playlist, 'start_position_min', 0)
         data['start-position-max'] = 0 if is_instant else getattr(playlist, 'start_position_max', 0)
