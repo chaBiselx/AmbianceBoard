@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AmbianceBoard\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 11:44+0000\n"
+"POT-Creation-Date: 2026-11-30 12:52+0000\n"
 "PO-Revision-Date: 2025-11-17 15:45+0000\n"
 "Last-Translator: AmbianceBoard Team\n"
 "Language-Team: English\n"
@@ -16,27 +16,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-msgid "template.playlist_preview.button"
-msgstr "Test playlist"
-
-msgid "template.playlist_preview.title"
-msgstr "Playlist test"
-
-msgid "template.playlist_preview.unavailable"
-msgstr "Save the playlist and add at least one track."
-
-msgid "template.playlist_preview.idle"
-msgstr "Stopped"
-
-msgid "template.playlist_preview.waiting"
-msgstr "Waiting for the next track..."
-
-msgid "template.playlist_preview.error"
-msgstr "Preview is unavailable. Please try again."
-
-msgid "template.playlist_preview.volume"
-msgstr "Volume"
 
 #: main/architecture/contextProcessors/sidebar_processor.py:15
 msgid "Index"
@@ -2403,11 +2382,11 @@ msgstr "Change the volume permanently"
 msgid "template.mixer.save_volume.label"
 msgstr "Save volume"
 
-#: main/interface/ui/templates/Html/partial/soundboard/mixer.html:48
+#: main/interface/ui/templates/Html/partial/soundboard/mixer.html:47
 msgid "template.mixer.toggle.specific_music.tooltip"
 msgstr "Show/hide specific audio tracks"
 
-#: main/interface/ui/templates/Html/partial/soundboard/mixer.html:52
+#: main/interface/ui/templates/Html/partial/soundboard/mixer.html:51
 msgid "template.mixer.toggle.specific_music.label"
 msgstr "Specific music"
 
@@ -2531,33 +2510,33 @@ msgstr "Report"
 msgid "template.nav.main.my_soundboards"
 msgstr "list of your soundboards"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:23
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:27
 msgid "template.nav.main.soundboards"
 msgstr "Soundboards"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:25
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:29
 msgid "template.nav.main.my_buttons"
 msgstr "List of your buttons"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:27
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:36
 msgid "template.nav.main.buttons"
 msgstr "Buttons"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:30
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:39
 msgid "template.nav.main.recent_downloads"
 msgstr "Downloads in the last 24h"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:32
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:41
 msgid "template.nav.main.downloads"
 msgstr "Downloads"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:36
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:38
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:45
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:47
 msgid "template.nav.main.playlist_proposals"
 msgstr "Proposals"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:52
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:54
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:61
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:63
 msgid "template.nav.main.login"
 msgstr "Login"
 
@@ -2585,11 +2564,11 @@ msgstr "Moderation"
 msgid "template.nav.user.manager"
 msgstr "Manager"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar_dropdown_user.html:32
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar_dropdown_user.html:33
 msgid "feedback.admin_roadmap"
 msgstr "Manage feedback"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar_dropdown_user.html:33
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar_dropdown_user.html:35
 msgid "template.nav.user.superadmin"
 msgstr "Superadmin"
 
