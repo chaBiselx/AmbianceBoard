@@ -232,7 +232,7 @@ class MusicElement {
 
     }
 
-    public play() {
+    public play(applyStartPosition = true) {
         if (this.disposed) return;
         ConsoleTesteur.log('play_action');
 
@@ -244,7 +244,7 @@ class MusicElement {
         }
 
         this.nextLoopStarted = false;
-        this.applyStartPosition();
+        if (applyStartPosition) this.applyStartPosition();
 
         this.listen('error', (e) => {
             this.handleAudioError(e);
@@ -435,7 +435,7 @@ class MusicElement {
             const delaiFadeOff = this.fadeOutDeferredToEnded ? 0 : this.fadeOutDuration;
             
             this.applyDelay(
-                () => { SoundBoardManager.createPlaylistLink(buttonPlaylist); },
+                () => { SoundBoardManager.createPlaylistLink(buttonPlaylist, false); },
                 delaiFadeOff
             );
 

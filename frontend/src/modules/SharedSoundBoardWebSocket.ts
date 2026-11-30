@@ -233,7 +233,7 @@ class SharedSoundBoardWebSocket {
         (new UpdateVolumeElement(musicElement)).update();
         musicElement.addToDOM();
         musicElement.setSpecificMusic(data.url_music);
-        musicElement.play();
+        musicElement.play(false);
     }
 
     private stopMusic(data: DataMusic): void {

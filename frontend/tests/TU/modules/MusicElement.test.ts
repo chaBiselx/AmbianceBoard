@@ -238,6 +238,16 @@ describe('MusicElement', () => {
         expect(adapter.setCurrentTime).not.toHaveBeenCalled();
     });
 
+    it('does not seek a subsequent track even when its start position is configured', () => {
+        const { adapter, trigger } = createAudioAdapter();
+        adapter.getReadyState = vi.fn(() => 0);
+        new MusicElement(adapter, createDto({ startPositionMode: 'TIME', startPositionMin: 20, startPositionMax: 30 })).play(false);
+
+        trigger('loadedmetadata');
+        expect(adapter.setCurrentTime).not.toHaveBeenCalled();
+        expect(adapter.play).toHaveBeenCalledOnce();
+    });
+
     it('handles an aborted pending play when audio is removed and allows another track to play', async () => {
         const { adapter } = createAudioAdapter();
         let rejectPlay!: (reason: unknown) => void;
@@ -286,7 +296,7 @@ describe('MusicElement', () => {
         trigger('timeupdate');
 
         expect(musicMocks.fadeStart).toHaveBeenCalledOnce();
-        expect(musicMocks.createPlaylistLink).toHaveBeenCalledWith(button);
+        expect(musicMocks.createPlaylistLink).toHaveBeenCalledWith(button, false);
         expect(adapter.removeEventListener).toHaveBeenCalledWith('timeupdate', expect.any(Function));
     });
 
@@ -310,7 +320,7 @@ describe('MusicElement', () => {
         vi.advanceTimersByTime(35);
 
         expect(adapter.remove).toHaveBeenCalledOnce();
-        expect(musicMocks.createPlaylistLink).toHaveBeenCalledWith(button);
+        expect(musicMocks.createPlaylistLink).toHaveBeenCalledWith(button, false);
     });
 
     it('defers fade-out for short tracks until the ended event', () => {
