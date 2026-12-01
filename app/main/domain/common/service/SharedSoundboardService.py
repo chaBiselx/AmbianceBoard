@@ -15,6 +15,7 @@ class SharedSoundboardService():
     
     def __init__(self, request, soundboard_uuid):
         self.token = request.COOKIES.get('WebSocketToken')
+        self.playback_id = request.GET.get('i')
         self.soundboard_uuid = soundboard_uuid
         self.group_name = f"soundboard_{soundboard_uuid}_{self.token}"
         self.cache = CacheFactory.get_default_cache()
@@ -31,6 +32,7 @@ class SharedSoundboardService():
                     "track": music.id,
                     'url_music': reverse('sharedStreamMusic', args=[self.soundboard_uuid, self.token, playlist_uuid, music.id]),
                     "playlist_uuid": str(playlist_uuid),
+                    'playback_id': self.playback_id,
                 }
             )
 
@@ -43,6 +45,7 @@ class SharedSoundboardService():
                     "track": music.id,
                     'url_music': reverse('sharedProposalStreamMusic', args=[self.soundboard_uuid, self.token, proposal_uuid, music.id]),
                     "playlist_uuid": str(playlist_uuid),
+                    'playback_id': self.playback_id,
                 }
             )
             

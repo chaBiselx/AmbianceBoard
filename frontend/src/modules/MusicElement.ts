@@ -198,7 +198,21 @@ class MusicElement {
     public setSpecificMusic(baseUrl: string) {
         this.baseUrl = baseUrl;
         this.audioAdapter.setDatasetValue('baseurl', this.baseUrl);
-        this.audioAdapter.setSource(this.baseUrl);
+        if (this.WebSocketActive && !this.isSlave()) {
+            const source = new URL(this.baseUrl, globalThis.location.href);
+            source.searchParams.set('i', String(Date.now()));
+            this.audioAdapter.setSource(source.toString());
+        } else {
+            this.audioAdapter.setSource(this.baseUrl);
+        }
+    }
+
+    public seek(position: number): void {
+        const apply = () => {
+            if (!this.disposed && !this.removed) this.audioAdapter.setCurrentTime(position);
+        };
+        if (this.audioAdapter.getReadyState() >= 1) apply();
+        else this.listen('loadedmetadata', apply, { once: true });
     }
 
     /**
@@ -304,7 +318,18 @@ class MusicElement {
             if (!Number.isFinite(duration) || duration <= 0) return;
             const startTime = StartPositionStrategySelector.select(this.startPositionMode)
                 .calculate(duration, this.startPositionMin, this.startPositionMax);
-            if (startTime !== null) this.audioAdapter.setCurrentTime(startTime);
+            if (startTime !== null) {
+                this.audioAdapter.setCurrentTime(startTime);
+                if (this.WebSocketActive && !this.isSlave()) {
+                    const playbackId = new URL(this.audioAdapter.getSource(), globalThis.location.href).searchParams.get('i');
+                    if (playbackId) {
+                        SharedSoundBoardWebSocket.getMasterInstance().sendMessage({
+                            type: 'music_seek',
+                            data: { playlist_uuid: this.idPlaylist, playback_id: playbackId, position: startTime },
+                        });
+                    }
+                }
+            }
         };
 
         if (this.audioAdapter.getReadyState() >= 1) apply();

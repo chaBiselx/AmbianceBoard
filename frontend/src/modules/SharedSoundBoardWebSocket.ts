@@ -9,11 +9,18 @@ import ConsoleCustom from '@/modules/General/ConsoleCustom';
 import ConsoleTesteur from '@/modules/General/ConsoleTesteur';
 import SoundBoardEventListener from '@/modules/SoundBoardEventListener';
 import StreamConnectionWarmup from '@/modules/StreamConnectionWarmup';
+import type { MusicElement } from '@/modules/MusicElement';
 
 type DataMusic = {
     'track': number | null
     'playlist_uuid': string,
     'url_music': string | null
+    'playback_id'?: string | null
+}
+type DataMusicSeek = {
+    'playlist_uuid': string,
+    'playback_id': string,
+    'position': number
 }
 type DataMixer = {
     'typeMixer': string
@@ -29,7 +36,7 @@ type DataUpdateDefaultVolumePlaylist = {
 }
 type WebSocketResponse = {
     'type': string
-    'data': DataMusic | DataMixer | DataVolumePlaylist | DataUpdateDefaultVolumePlaylist
+    'data': DataMusic | DataMusicSeek | DataMixer | DataVolumePlaylist | DataUpdateDefaultVolumePlaylist
 }
 type DataVolumePlayOnMaster = {
     'playlist_uuid': string
@@ -40,6 +47,7 @@ class SharedSoundBoardWebSocket {
     private readonly url: string;
     private readonly master: boolean;
     private socket: WebSocket | null = null;
+    private readonly playing = new Map<string, { playbackId: string | null, music: MusicElement }>();
 
     private constructor(url: string, master: boolean = false) {
         this.url = url;
@@ -188,6 +196,9 @@ class SharedSoundBoardWebSocket {
                 ConsoleTesteur.log(`music_start`);
                 this.startMusic(response.data as DataMusic);
                 return;
+            case 'music_seek':
+                this.seekMusic(response.data as DataMusicSeek);
+                return;
             case 'music_stop':
                 this.stopMusic(response.data as DataMusic);
                 ConsoleTesteur.log(`music_stop`);
@@ -229,6 +240,7 @@ class SharedSoundBoardWebSocket {
         if (!buttonPlaylist) return;
 
         const musicElement = MusicElementFactory.fromButtonPlaylist(buttonPlaylist);
+        this.playing.set(data.playlist_uuid, { playbackId: data.playback_id ?? null, music: musicElement });
         buttonPlaylist.active();
         (new UpdateVolumeElement(musicElement)).update();
         musicElement.addToDOM();
@@ -236,13 +248,22 @@ class SharedSoundBoardWebSocket {
         musicElement.play(false);
     }
 
+    private seekMusic(data: DataMusicSeek): void {
+        const playing = this.playing.get(data.playlist_uuid);
+        if (playing && playing.playbackId === data.playback_id && Number.isFinite(data.position) && data.position >= 0) {
+            playing.music.seek(data.position);
+        }
+    }
+
     private stopMusic(data: DataMusic): void {
+        this.playing.delete(data.playlist_uuid);
         const buttonPlaylist = ButtonPlaylistFinder.search(data.playlist_uuid);
         if (!buttonPlaylist) return;
         SoundBoardManager.removePlaylist(buttonPlaylist);
     }
 
     private stopAllMusic(): void {
+        this.playing.clear();
         SoundBoardManager.deleteAllMusicPlaylist();
     }
 
