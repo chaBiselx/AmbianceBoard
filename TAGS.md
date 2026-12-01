@@ -694,6 +694,9 @@ Fiabilité & Confiance
 Nouveautés
 - Ajout de lien permanent vers le site de feedback 
 
+Corrections
+- Correction d'un bug sur le dashboard pour le manager sur la selection de la période
+
 
 ### X.Y.Z - Date
 Chaque future version utilisera ce format simple :
