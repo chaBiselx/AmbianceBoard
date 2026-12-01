@@ -250,7 +250,7 @@ class SharedSoundBoardWebSocket {
 
     private seekMusic(data: DataMusicSeek): void {
         const playing = this.playing.get(data.playlist_uuid);
-        if (playing && playing.playbackId === data.playback_id && Number.isFinite(data.position) && data.position >= 0) {
+        if (playing?.playbackId === data.playback_id && Number.isFinite(data.position) && data.position >= 0) {
             playing.music.seek(data.position);
         }
     }
