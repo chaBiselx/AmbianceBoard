@@ -691,6 +691,9 @@ Fiabilité & Confiance
 
 
 ### 0.6.1 - 2026/12 :
+Sécurité
+- Mise a jour de sécurité
+
 Nouveautés
 - Ajout de lien permanent vers le site de feedback 
 - Ajout d'un nouveau systeme de personnalisation afin de pouvoir commencer en cours
