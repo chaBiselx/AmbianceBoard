@@ -22,6 +22,7 @@ dependencies = [
     "django-encrypted-model-fields==0.6.5",
     "requests==2.34.2",
     "bleach==6.4.0",
+    "Markdown>=3.11.4",
     "django-allauth[socialaccount]==65.19.1",
     "yt-dlp==2026.8.19",
 ]

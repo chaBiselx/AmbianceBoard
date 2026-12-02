@@ -5,6 +5,7 @@ from django import template
 from django.conf import settings
 from django.templatetags.static import static
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from main.domain.general.service.FAQService import FAQService
 
 
@@ -391,6 +392,21 @@ def _build_pricing_seo_context(request, _context) -> dict:
     )
 
 
+def _build_changelog_seo_context(request, context) -> dict:
+    title = _('changelog.seo.title')
+    description = _('changelog.seo.description')
+    keywords = ['AmbianceBoard', 'changelog', 'soundboard', 'JDR']
+    canonical = _build_absolute_url(request, 'changelog')
+    image = _fallback_og_image(request)
+    json_ld = _build_json_ld('WebPage', title, description, canonical, keywords, image)
+    json_ld['inLanguage'] = request.LANGUAGE_CODE
+    return _build_seo_payload(
+        title, description, keywords, canonical, image,
+        ROBOTS_NOINDEX_FOLLOW if context.get('unavailable') else ROBOTS_INDEX_FOLLOW,
+        json_ld,
+    )
+
+
 def _build_create_account_seo_context(request, _context) -> dict:
     """Calcule les metadonnees SEO de la page de creation de compte."""
     title = 'Creer un compte gratuit | AmbianceBoard'
@@ -459,6 +475,7 @@ def _get_route_resolvers() -> dict:
     return {
         'home': _build_home_seo_context,
         'faq': _build_faq_seo_context,
+        'changelog': _build_changelog_seo_context,
         'pricing': _build_pricing_seo_context,
         'createAccount': _build_create_account_seo_context,
         'publicListingSoundboard': _resolve_listing_seo_context,

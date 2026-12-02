@@ -60,7 +60,7 @@ describe('SoundBoardManager', () => {
         expect(managerMocks.fromButton).toHaveBeenCalledWith(button);
         expect(managerMocks.updateVolume).toHaveBeenCalledOnce();
         expect(musicElement.addToDOM).toHaveBeenCalledOnce();
-        expect(musicElement.play).toHaveBeenCalledOnce();
+        expect(musicElement.play).toHaveBeenCalledWith(true);
     });
 
     it('removes all matching audio and deactivates the playlist when it is already playing', () => {

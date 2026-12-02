@@ -690,7 +690,20 @@ Fiabilité & Confiance
 - Montée de version de la base de données pour des raison de performance et de sécurité
 
 
-### X.Y.Z - Date
+### 0.6.1 - 2026/12 :
+Sécurité
+- Mise a jour de sécurité
+
+Nouveautés
+- Ajout de lien permanent vers le site de feedback 
+- Ajout d'un nouveau systeme de personnalisation afin de pouvoir commencer en cours
+- Création d'une page de changelog
+
+Corrections
+- Correction d'un bug sur le dashboard pour le manager sur la selection de la période
+
+
+### Majeur.Minor.Patch - Date
 Chaque future version utilisera ce format simple :
 Sécurité
 - … 

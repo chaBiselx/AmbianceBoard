@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AmbianceBoard\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-10 19:55+0000\n"
+"POT-Creation-Date: 2026-12-02 09:12+0000\n"
 "PO-Revision-Date: 2025-11-17 15:45+0000\n"
 "Last-Translator: AmbianceBoard Team\n"
 "Language-Team: English\n"
@@ -16,27 +16,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-
-msgid "template.playlist_preview.button"
-msgstr "Test playlist"
-
-msgid "template.playlist_preview.title"
-msgstr "Playlist test"
-
-msgid "template.playlist_preview.unavailable"
-msgstr "Save the playlist and add at least one track."
-
-msgid "template.playlist_preview.idle"
-msgstr "Stopped"
-
-msgid "template.playlist_preview.waiting"
-msgstr "Waiting for the next track..."
-
-msgid "template.playlist_preview.error"
-msgstr "Preview is unavailable. Please try again."
-
-msgid "template.playlist_preview.volume"
-msgstr "Volume"
 
 #: main/architecture/contextProcessors/sidebar_processor.py:15
 msgid "Index"
@@ -140,6 +119,18 @@ msgstr "New playlist proposal"
 #: main/interface/ui/controller/debug/debugEmailViews.py:252
 msgid "template.email.user.tier_expiration.subject"
 msgstr "Your tier expiration warning"
+
+#: main/architecture/persistence/models/Playlist.py:218
+msgid "Instant playlists cannot use a start position."
+msgstr "Instant playlists cannot use a start position."
+
+#: main/architecture/persistence/models/Playlist.py:221
+msgid "The minimum must not exceed the maximum."
+msgstr "The minimum must not exceed the maximum."
+
+#: main/architecture/persistence/models/Playlist.py:223
+msgid "The maximum percentage is 80%."
+msgstr "The maximum percentage is 80%."
 
 #: main/domain/common/enum/ErrorMessageEnum.py:22
 msgid "error.method_not_supported"
@@ -426,7 +417,7 @@ msgstr ""
 "Update your profile, notification preferences, theme, and subscription "
 "options."
 
-#: main/interface/ui/controller/general/generalViews.py:131
+#: main/interface/ui/controller/general/generalViews.py:142
 msgid "views.support_contact.error_too_fast"
 msgstr "Please wait a few seconds before submitting the form."
 
@@ -497,93 +488,105 @@ msgstr "Public Soundboards"
 msgid "view.publicFavorite.title"
 msgstr "Favorite Soundboards"
 
-#: main/interface/ui/controller/public/publicViews.py:197
+#: main/interface/ui/controller/public/publicViews.py:219
 msgid "view.favoriteUpdate.error.not_found"
 msgstr "SoundBoard not found."
 
-#: main/interface/ui/controller/public/publicViews.py:214
+#: main/interface/ui/controller/public/publicViews.py:236
 msgid "view.favoriteUpdate.error.favorite_not_found"
 msgstr "Favorite not found."
 
-#: main/interface/ui/forms/private/PlaylistForm.py:56
+#: main/interface/ui/forms/private/PlaylistForm.py:60
 msgid "form.playlist.icon.choose_new_file"
 msgstr "Choose a new file"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:57
+#: main/interface/ui/forms/private/PlaylistForm.py:61
 msgid "form.playlist.icon.already_selected"
 msgstr "Image already selected"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:57
+#: main/interface/ui/forms/private/PlaylistForm.py:61
 msgid "form.playlist.icon.view"
 msgstr "View"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:61
+#: main/interface/ui/forms/private/PlaylistForm.py:65
 msgid "form.playlist.name.label"
 msgstr "Button name"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:66
+#: main/interface/ui/forms/private/PlaylistForm.py:70
 msgid "form.playlist.type.label"
 msgstr "Playlist type"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:70
+#: main/interface/ui/forms/private/PlaylistForm.py:74
 msgid "form.playlist.specific_color.label"
 msgstr ""
 "Use a custom colorCheck to customize this playlist's colors; otherwise the "
 "user's default colors will be used"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:72
+#: main/interface/ui/forms/private/PlaylistForm.py:76
 msgid "form.playlist.background_color.label"
 msgstr "Background color"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:77
+#: main/interface/ui/forms/private/PlaylistForm.py:81
 msgid "form.playlist.text_color.label"
 msgstr "Text color"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:82
+#: main/interface/ui/forms/private/PlaylistForm.py:86
 msgid "form.playlist.volume.label"
 msgstr "Volume"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:89
+#: main/interface/ui/forms/private/PlaylistForm.py:93
 msgid "form.playlist.icon.label"
 msgstr "Playlist icon"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:93
+#: main/interface/ui/forms/private/PlaylistForm.py:97
 msgid "form.playlist.copiable.label"
 msgstr "Copyable by other users"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:94
+#: main/interface/ui/forms/private/PlaylistForm.py:98
 msgid "form.playlist.delete_icon.label"
 msgstr "Delete file"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:95
+#: main/interface/ui/forms/private/PlaylistForm.py:99
 msgid "form.playlist.specific_delay.label"
 msgstr ""
 "Use a specific random delayCheck to enable a custom delay between tracks "
 "(only for Music and Ambient playlists)"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:97
+#: main/interface/ui/forms/private/PlaylistForm.py:101
 msgid "form.playlist.max_delay.label"
 msgstr "Maximum delay in seconds before playing the next track"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:103
+#: main/interface/ui/forms/private/PlaylistForm.py:107
+msgid "Start position mode"
+msgstr "Start position mode"
+
+#: main/interface/ui/forms/private/PlaylistForm.py:110
+msgid "Start position minimum"
+msgstr "Start position minimum"
+
+#: main/interface/ui/forms/private/PlaylistForm.py:111
+msgid "Start position maximum"
+msgstr "Start position maximum"
+
+#: main/interface/ui/forms/private/PlaylistForm.py:113
 msgid "form.playlist.fade_in.label"
 msgstr "Fade-in (Fade In)"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:109
+#: main/interface/ui/forms/private/PlaylistForm.py:119
 msgid "form.playlist.fade_out.label"
 msgstr "Fade-out (Fade Out)"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:118
+#: main/interface/ui/forms/private/PlaylistForm.py:128
 msgid "form.playlist.tags.label"
 msgstr "Tags"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:119
+#: main/interface/ui/forms/private/PlaylistForm.py:129
 msgid "form.playlist.tags.helptext"
 msgstr ""
 "Select tags if necessary to categorize your playlist for searchesSelect tags "
 "if necessary to categorize your soundboard for search purposes."
 
-#: main/interface/ui/forms/private/PlaylistForm.py:128
+#: main/interface/ui/forms/private/PlaylistForm.py:151
 msgid "form.playlist.icon.invalid_format"
 msgstr "Only image files (%(extensions)s) are allowed."
 
@@ -985,6 +988,23 @@ msgstr ""
 msgid "template.429.hint"
 msgstr "Please wait a few moments before trying again."
 
+#: main/interface/ui/templates/Html/General/changelog.html:9
+msgid "changelog.title"
+msgstr "Version history"
+
+#: main/interface/ui/templates/Html/General/changelog.html:10
+msgid "changelog.subtitle"
+msgstr "Discover the latest features, improvements and fixes in AmbianceBoard."
+
+#: main/interface/ui/templates/Html/General/changelog.html:13
+msgid "changelog.unavailable"
+msgstr ""
+"The version history is temporarily unavailable. Please try again later."
+
+#: main/interface/ui/templates/Html/General/changelog.html:18
+msgid "changelog.source"
+msgstr "View the version history on GitHub"
+
 #: main/interface/ui/templates/Html/General/faq.html:4
 msgid "faq.page_title"
 msgstr "FAQ — TTRPG soundboard & GM tools | AmbianceBoard"
@@ -1012,6 +1032,12 @@ msgstr "Create an account for free"
 #: main/interface/ui/templates/Html/General/faq.html:58
 msgid "faq.cta.ask_question"
 msgstr "Ask a question"
+
+#: main/interface/ui/templates/Html/General/faq.html:61
+#: main/interface/ui/templates/Html/General/home.html:184
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:21
+msgid "feedback.link"
+msgstr "Share feedback"
 
 #: main/interface/ui/templates/Html/General/general_pricing.html:10
 msgid "template.pricing.title"
@@ -1336,7 +1362,7 @@ msgstr "An idea or an issue?"
 msgid "template.home.footer.contact"
 msgstr "Contact us"
 
-#: main/interface/ui/templates/Html/General/home.html:184
+#: main/interface/ui/templates/Html/General/home.html:185
 msgid "template.home.footer.donate"
 msgstr "Support the project"
 
@@ -1664,6 +1690,24 @@ msgstr "Fade-out (Fade Out)"
 msgid "template.playlist_describe_type.fade_out_duration"
 msgstr "Fade-out duration (Fade Out)"
 
+#: main/interface/ui/templates/Html/Playlist/modal/playlist_preview.html:4
+#: main/interface/ui/templates/Html/Playlist/modal/playlist_preview.html:31
+msgid "template.playlist_preview.idle"
+msgstr "Stopped"
+
+#: main/interface/ui/templates/Html/Playlist/modal/playlist_preview.html:5
+msgid "template.playlist_preview.waiting"
+msgstr "Waiting for the next track..."
+
+#: main/interface/ui/templates/Html/Playlist/modal/playlist_preview.html:6
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:218
+msgid "template.playlist_preview.error"
+msgstr "Preview is unavailable. Please try again."
+
+#: main/interface/ui/templates/Html/Playlist/modal/playlist_preview.html:24
+msgid "template.playlist_preview.volume"
+msgstr "Volume"
+
 #: main/interface/ui/templates/Html/Playlist/playlist_copiable.html:17
 #: main/interface/ui/templates/Html/Playlist/playlist_read_all.html:6
 msgid "template.playlist_read_all.page_title"
@@ -1803,103 +1847,111 @@ msgstr ""
 msgid "template.playlist_create.tooltip.max_delay"
 msgstr "Maximum delay in seconds between tracks (0 = no delay)"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:107
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:115
 msgid "template.playlist_create.tooltip.fade_in"
 msgstr "Select the fade-in for this playlist"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:111
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:119
 msgid "template.playlist_create.tooltip.fade_out"
 msgstr "Select the fade-out for this playlist"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:131
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:139
 msgid "template.playlist_create.tooltip.volume"
 msgstr ""
 "Default playlist volume (0-100%). This volume is applied when tracks are "
 "played"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:141
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:149
 msgid "template.playlist_create.tooltip.icon"
 msgstr "Custom icon displayed on the playlist button (optional)"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:143
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:151
 msgid "template.playlist_create.button.clear_icon"
 msgstr "Delete file"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:176
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:184
 msgid "template.playlist_create.button.update"
 msgstr "Edit"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:178
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:186
 msgid "template.playlist_create.button.create"
 msgstr "Create"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:205
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:217
+msgid "template.playlist_preview.title"
+msgstr "Playlist test"
+
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:224
+msgid "template.playlist_preview.button"
+msgstr "Test playlist"
+
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:227
 msgid "template.playlist_create.tracks.title"
 msgstr "Tracks"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:213
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:235
 msgid "template.playlist_create.tooltip.add_local_file"
 msgstr "Add a local audio file (MP3, WAV, etc.) to the playlist"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:213
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:235
 msgid "template.playlist_create.button.add_file"
 msgstr "Add file"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:217
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:239
 msgid "template.playlist_create.tooltip.add_external_link"
 msgstr "Add a link to an external audio source (File, Audio stream, etc.)"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:217
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:239
 msgid "template.playlist_create.button.add_link"
 msgstr "Add link"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:228
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:234
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:250
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:256
 msgid "template.playlist_create.button.edit_track"
 msgstr "Edit"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:229
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:235
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:251
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:257
 msgid "template.playlist_create.button.delete_track"
 msgstr "Delete"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:260
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:281
 msgid "template.playlist_create.report_labels.title"
 msgstr "Report incorrect labels"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:261
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:282
 msgid "template.playlist_create.report_labels.description"
 msgstr "Select the labels that do not match this track."
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:262
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:283
 msgid "template.playlist_create.report_labels.submit"
 msgstr "Send report"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:263
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:284
 msgid "template.playlist_create.report_labels.cancel"
 msgstr "Cancel"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:264
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:285
 msgid "template.playlist_create.report_labels.select_one"
 msgstr "Select at least one label."
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:265
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:286
 msgid "template.playlist_create.report_labels.success"
 msgstr "Thanks, your report was sent to support."
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:266
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:287
 msgid "template.playlist_create.report_labels.error"
 msgstr "Unable to send the report. Please try again later."
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:267
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:288
 msgid "template.playlist_create.report_labels.button"
 msgstr "Report"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:273
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:294
 msgid "template.playlist_create.track_labeling_pending"
 msgstr "Labeling coming soon"
 
-#: main/interface/ui/templates/Html/Playlist/playlist_create.html:293
+#: main/interface/ui/templates/Html/Playlist/playlist_create.html:314
 msgid "template.playlist_create.button.new_playlist"
 msgstr "Create a new playlist"
 
@@ -2371,11 +2423,11 @@ msgstr "Change the volume permanently"
 msgid "template.mixer.save_volume.label"
 msgstr "Save volume"
 
-#: main/interface/ui/templates/Html/partial/soundboard/mixer.html:48
+#: main/interface/ui/templates/Html/partial/soundboard/mixer.html:47
 msgid "template.mixer.toggle.specific_music.tooltip"
 msgstr "Show/hide specific audio tracks"
 
-#: main/interface/ui/templates/Html/partial/soundboard/mixer.html:52
+#: main/interface/ui/templates/Html/partial/soundboard/mixer.html:51
 msgid "template.mixer.toggle.specific_music.label"
 msgstr "Specific music"
 
@@ -2452,26 +2504,30 @@ msgid "template.footer.legal_notice"
 msgstr "Legal notice"
 
 #: main/interface/ui/templates/Html/partial/structure/footer/footer.html:15
+msgid "changelog.footer"
+msgstr "Version history"
+
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:17
 msgid "template.footer.pricing"
 msgstr "Pricing"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:17
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:19
 msgid "template.footer.support"
 msgstr "Support"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:26
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:30
 msgid "template.footer.social.discord"
 msgstr "Join AmbianceBoard on Discord"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:29
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:33
 msgid "template.footer.social.youtube"
 msgstr "Watch AmbianceBoard on YouTube"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:32
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:36
 msgid "template.footer.social.instagram"
 msgstr "Join AmbianceBoard on Instagram"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:37
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:41
 msgid "template.footer.social.github"
 msgstr "Browse AmbianceBoard on GitHub"
 
@@ -2499,33 +2555,33 @@ msgstr "Report"
 msgid "template.nav.main.my_soundboards"
 msgstr "list of your soundboards"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:23
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:27
 msgid "template.nav.main.soundboards"
 msgstr "Soundboards"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:25
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:29
 msgid "template.nav.main.my_buttons"
 msgstr "List of your buttons"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:27
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:36
 msgid "template.nav.main.buttons"
 msgstr "Buttons"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:30
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:39
 msgid "template.nav.main.recent_downloads"
 msgstr "Downloads in the last 24h"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:32
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:41
 msgid "template.nav.main.downloads"
 msgstr "Downloads"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:36
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:38
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:45
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:47
 msgid "template.nav.main.playlist_proposals"
 msgstr "Proposals"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:52
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:54
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:61
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar.html:63
 msgid "template.nav.main.login"
 msgstr "Login"
 
@@ -2553,12 +2609,16 @@ msgstr "Moderation"
 msgid "template.nav.user.manager"
 msgstr "Manager"
 
-#: main/interface/ui/templates/Html/partial/structure/navbar/navbar_dropdown_user.html:32
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar_dropdown_user.html:33
+msgid "feedback.admin_roadmap"
+msgstr ""
+
+#: main/interface/ui/templates/Html/partial/structure/navbar/navbar_dropdown_user.html:35
 msgid "template.nav.user.superadmin"
 msgstr "Superadmin"
 
-#: main/interface/ui/templates/Html/partial/structure/utils/message.html:14
 #: main/interface/ui/templates/Html/partial/structure/utils/modal.html:8
+#: main/interface/ui/templates/Html/partial/structure/utils/notification.html:8
 msgid "template.common.close"
 msgstr "Close"
 
@@ -2581,6 +2641,18 @@ msgstr "Continue"
 #: main/interface/ui/templates/socialaccount/login.html:20
 msgid "template.social.google.back"
 msgstr "Back"
+
+#: main/interface/ui/templatetags/Seo.py:396
+msgid "changelog.seo.title"
+msgstr "Version history | AmbianceBoard"
+
+#: main/interface/ui/templatetags/Seo.py:397
+msgid "changelog.seo.description"
+msgstr ""
+"Explore the features, improvements and fixes in AmbianceBoard releases."
+
+#~ msgid "template.playlist_preview.unavailable"
+#~ msgstr "Save the playlist and add at least one track."
 
 #~ msgid "template.home.community.title"
 #~ msgstr "Community sounds, ready to play"

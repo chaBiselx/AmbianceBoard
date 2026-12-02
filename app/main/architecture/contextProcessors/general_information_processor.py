@@ -70,6 +70,7 @@ def general_information_processor(request):
         'APP_ENV': Settings.get('APP_ENV'),
         'DEBUG': Settings.get('DEBUG', False),
         'GRAYLOG_URL': Settings.get('GRAYLOG_URL', ''),
+        'USERJOT_ROADMAP_URL': Settings.get('USERJOT_ROADMAP_URL', ''),
         'has_recent_async_download_jobs': has_recent_async_download_jobs,
         'pending_playlist_proposals_count': pending_playlist_proposals_count,
     }

@@ -108,6 +108,11 @@ Preserver le mecanisme de traduction existant, y compris pour les templates,
 messages et textes utilises par le frontend ; ne pas introduire un second
 systeme i18n sans besoin explicite.
 
+La page publique `/changelog` affiche le fichier `TAGS.md` de la branche
+`master` sur GitHub. Son service limite la taille et la duree de telechargement,
+convertit le Markdown, nettoie le HTML et met le resultat en cache une heure.
+En cas d'indisponibilite de la source, la page retourne une erreur 503.
+
 La visite guidee est initialisee par
 [OnboardingManager](../frontend/src/modules/OnboardingManager.ts) dans le point
 d'entree global. L'attribut `data-user-authenticated` du

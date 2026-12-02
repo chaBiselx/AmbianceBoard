@@ -5,7 +5,7 @@ from django.views.generic.base import TemplateView
 from django.conf.urls.static import static
 
 from main.interface.ui.controller.general.generalViews import (
-    home, faq, pricing,  create_account, login_view,login_post, 
+    home, faq, changelog, pricing,  create_account, login_view,login_post,
     logout_view, resend_email_confirmation, send_reset_password, token_validation_reset_password, legal_notice, support_contact, dismiss_general_notification, dismiss_trace_user_activity, 
     callback_oauth_google, onboarding_context, set_language, healthcheck
 )
@@ -110,6 +110,7 @@ urlpatterns = [
     # Pages publiques
     path("", home, name="home"),
     path("faq", faq, name="faq"),
+    path("changelog", changelog, name="changelog"),
     path(Settings.get('URI_ADMIN').lstrip('/'), admin.site.urls, name="superadmin"),
     path("legal-notice", legal_notice, name="legalNotice"),
     path("support", support_contact, name="supportContact"),

@@ -1,5 +1,6 @@
 import json
 import asyncio
+import math
 from channels.generic.websocket import AsyncWebsocketConsumer
 from channels.db import database_sync_to_async
 from main.domain.common.utils.cache.CacheFactory import CacheFactory
@@ -44,6 +45,8 @@ class SharedSoundboardConsummers(AsyncWebsocketConsumer):
             
             if message_type == 'music_start':
                 await self.handle_music_start(data)
+            elif message_type == 'music_seek':
+                await self.handle_music_seek(data)
             elif message_type == 'music_stop':
                 await self.handle_music_stop(data)
             elif message_type == 'music_stop_all':
@@ -104,9 +107,37 @@ class SharedSoundboardConsummers(AsyncWebsocketConsumer):
                 'track': data.get('track'),
                 'playlist_uuid': data.get('playlist_uuid'),
                 'url_music': data.get('url_music'),
+                'playback_id': data.get('playback_id'),
                 'sender': self.channel_name
             }
         )
+
+    async def handle_music_seek(self, data_received):
+        data = data_received.get('data', {})
+        if not isinstance(data, dict) or await self._check_missing_params(data, ['playlist_uuid', 'playback_id']):
+            return
+        position = data.get('position')
+        if (isinstance(position, bool) or not isinstance(position, (int, float)) or position < 0
+            or (isinstance(position, float) and not math.isfinite(position))):
+            return
+        await self.channel_layer.group_send(self.group_name, {
+            'type': 'music_seek',
+            'playlist_uuid': data['playlist_uuid'],
+            'playback_id': data['playback_id'],
+            'position': position,
+            'sender': self.channel_name,
+        })
+
+    async def music_seek(self, event):
+        if event.get('sender') != self.channel_name:
+            await self.send(text_data=json.dumps({
+                'type': 'music_seek',
+                'data': {
+                    'playlist_uuid': event['playlist_uuid'],
+                    'playback_id': event['playback_id'],
+                    'position': event['position'],
+                },
+            }))
 
     async def handle_music_stop(self, data):
         """Gère l'arrêt de musique"""
@@ -163,6 +194,7 @@ class SharedSoundboardConsummers(AsyncWebsocketConsumer):
                     'track': event['track'],
                     'playlist_uuid': event['playlist_uuid'],
                     'url_music': event.get('url_music', ''), 
+                    'playback_id': event.get('playback_id'),
                 }
             }))
 
