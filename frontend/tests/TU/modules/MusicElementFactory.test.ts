@@ -58,6 +58,9 @@ describe('MusicElementFactory', () => {
             audioElement.dataset.playlistid = 'playlist-456';
             audioElement.dataset.playlistloop = 'true';
             audioElement.dataset.playlistdelay = '5.0';
+            audioElement.dataset.startPositionMode = 'PERCENT';
+            audioElement.dataset.startPositionMin = '20';
+            audioElement.dataset.startPositionMax = '80';
             audioElement.dataset.baseurl = 'https://example.com/music.mp3';
             audioElement.dataset.durationremainingtriggernextmusic = '10.0';
         });
@@ -81,6 +84,9 @@ describe('MusicElementFactory', () => {
                     idPlaylist: 'playlist-456',
                     playlistLoop: true,
                     delay: 5,
+                    startPositionMode: 'PERCENT',
+                    startPositionMin: 20,
+                    startPositionMax: 80,
                     baseUrl: 'https://example.com/music.mp3',
                     durationRemainingTriggerNextMusic: 10
                 })
@@ -167,6 +173,9 @@ describe('MusicElementFactory', () => {
             buttonElement.dataset.playlistFadeoutduration = '4.0';
             buttonElement.dataset.playlistLoop = 'true';
             buttonElement.dataset.playlistDelay = '7.5';
+            buttonElement.dataset.playlistStartPositionMode = 'TIME';
+            buttonElement.dataset.playlistStartPositionMin = '20';
+            buttonElement.dataset.playlistStartPositionMax = '80';
             buttonElement.dataset.playlistUri = 'https://example.com/ambient.mp3';
             buttonElement.dataset.playlistDurationremainingtriggernextmusic = '12.0';
             buttonElement.dataset.tokenPlaylistActive = 'active-token-456';
@@ -205,6 +214,9 @@ describe('MusicElementFactory', () => {
                     idPlaylist: '789',
                     playlistLoop: true,
                     delay: 7.5,
+                    startPositionMode: 'TIME',
+                    startPositionMin: 20,
+                    startPositionMax: 80,
                     baseUrl: 'https://example.com/ambient.mp3',
                     durationRemainingTriggerNextMusic: 12
                 })
@@ -269,6 +281,9 @@ describe('MusicElementFactory', () => {
             expect(audioElement.dataset.playlistid).toBe('789');
             expect(audioElement.dataset.playlistloop).toBe('true');
             expect(audioElement.dataset.playlistdelay).toBe('7.5');
+            expect(audioElement.dataset.startPositionMode).toBe('TIME');
+            expect(audioElement.dataset.startPositionMin).toBe('20');
+            expect(audioElement.dataset.startPositionMax).toBe('80');
             expect(audioElement.dataset.baseurl).toBe('https://example.com/ambient.mp3');
             expect(audioElement.dataset.durationremainingtriggernextmusic).toBe('12');
         });
@@ -298,6 +313,9 @@ describe('MusicElementFactory', () => {
                     idPlaylist: '999',
                     playlistLoop: false,
                     delay: 0,
+                    startPositionMode: 'DISABLED',
+                    startPositionMin: 0,
+                    startPositionMax: 0,
                     baseUrl: 'https://example.com/sfx.mp3',
                     durationRemainingTriggerNextMusic: 0
                 })

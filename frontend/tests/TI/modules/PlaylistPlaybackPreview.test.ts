@@ -86,6 +86,39 @@ describe('PlaylistPlaybackPreview integration', () => {
         expect(MusicElement.getPreviewElements()).toHaveLength(1);
     });
 
+    it('seeks only the first track of each playback, not subsequent loops', async () => {
+        tile.dataset.playlistStartPositionMode = 'TIME';
+        tile.dataset.playlistStartPositionMin = '20';
+        tile.dataset.playlistStartPositionMax = '20';
+        tile.click();
+
+        const first = currentAudio();
+        Object.defineProperty(first, 'duration', { value: 100, configurable: true });
+        first.dispatchEvent(new Event('loadedmetadata'));
+        expect(first.currentTime).toBe(20);
+        finishTrack(first);
+        await vi.advanceTimersByTimeAsync(35);
+
+        const second = currentAudio();
+        expect(second).not.toBe(first);
+        Object.defineProperty(second, 'duration', { value: 100, configurable: true });
+        second.dispatchEvent(new Event('loadedmetadata'));
+        expect(second.currentTime).toBe(0);
+        finishTrack(second);
+        await vi.advanceTimersByTimeAsync(35);
+
+        const third = currentAudio();
+        Object.defineProperty(third, 'duration', { value: 100, configurable: true });
+        third.dispatchEvent(new Event('loadedmetadata'));
+        expect(third.currentTime).toBe(0);
+        tile.click();
+        tile.click();
+        const restarted = currentAudio();
+        Object.defineProperty(restarted, 'duration', { value: 100, configurable: true });
+        restarted.dispatchEvent(new Event('loadedmetadata'));
+        expect(restarted.currentTime).toBe(20);
+    });
+
     it('cancels a pending loop delay when closed', async () => {
         vi.spyOn(Math, 'random').mockReturnValue(0.5);
         tile.dataset.playlistDelay = '5';

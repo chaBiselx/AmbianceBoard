@@ -110,6 +110,9 @@ const createDto = (overrides: Partial<MusicElementDTO> = {}): MusicElementDTO =>
     idPlaylist: 'playlist-1',
     playlistLoop: false,
     delay: 0,
+    startPositionMode: 'DISABLED',
+    startPositionMin: 0,
+    startPositionMax: 0,
     baseUrl: '/audio/current',
     durationRemainingTriggerNextMusic: 0,
     fadeOffOnStop: false,
@@ -197,6 +200,89 @@ describe('MusicElement', () => {
         expect(musicMocks.emit).toHaveBeenCalledWith('music:ended', { playlistId: 'playlist-1', token: 'token-1' });
     });
 
+    it('selects a random percentage within the configured range', () => {
+        const { adapter } = createAudioAdapter();
+        vi.spyOn(Math, 'random').mockReturnValue(0.5);
+        new MusicElement(adapter, createDto({ startPositionMode: 'PERCENT', startPositionMin: 20, startPositionMax: 80 })).play();
+        expect(adapter.setCurrentTime).toHaveBeenCalledWith(50);
+        vi.restoreAllMocks();
+    });
+
+    it('caps percentage strategy at 80 percent', () => {
+        const { adapter } = createAudioAdapter();
+        vi.spyOn(Math, 'random').mockReturnValue(0.5);
+        new MusicElement(adapter, createDto({ startPositionMode: 'PERCENT', startPositionMin: 0, startPositionMax: 100 })).play();
+        expect(adapter.setCurrentTime).toHaveBeenCalledWith(40);
+        vi.restoreAllMocks();
+    });
+
+    it('caps the time range to the track duration after metadata loads', () => {
+        const { adapter, trigger } = createAudioAdapter();
+        adapter.getReadyState = vi.fn(() => 0);
+        adapter.getDuration = vi.fn(() => 40);
+        vi.spyOn(Math, 'random').mockReturnValue(0.5);
+        new MusicElement(adapter, createDto({ startPositionMode: 'TIME', startPositionMin: 20, startPositionMax: 100 })).play();
+        expect(adapter.setCurrentTime).not.toHaveBeenCalled();
+        trigger('loadedmetadata');
+        expect(adapter.setCurrentTime).toHaveBeenCalledWith(30);
+        vi.restoreAllMocks();
+    });
+
+    it('broadcasts the selected start position to a shared soundboard', () => {
+        musicMocks.cookieGet.mockReturnValue('shared-token');
+        const { adapter, trigger } = createAudioAdapter();
+        adapter.getReadyState = vi.fn(() => 0);
+        adapter.getSource = vi.fn(() => '/audio/current?i=123');
+        vi.spyOn(Math, 'random').mockReturnValue(0.5);
+        new MusicElement(adapter, createDto({ startPositionMode: 'TIME', startPositionMin: 20, startPositionMax: 40 })).play();
+
+        trigger('loadedmetadata');
+
+        expect(adapter.setCurrentTime).toHaveBeenCalledWith(30);
+        expect(musicMocks.sendMessage).toHaveBeenCalledWith({
+            type: 'music_seek',
+            data: { playlist_uuid: 'playlist-1', playback_id: '123', position: 30 },
+        });
+        vi.restoreAllMocks();
+    });
+
+    it('applies a shared seek after metadata loads and ignores it after removal', () => {
+        const { adapter, trigger } = createAudioAdapter();
+        adapter.getReadyState = vi.fn(() => 0);
+        const element = new MusicElement(adapter, createDto());
+        element.seek(30);
+        expect(adapter.setCurrentTime).not.toHaveBeenCalled();
+        trigger('loadedmetadata');
+        expect(adapter.setCurrentTime).toHaveBeenCalledWith(30);
+
+        element.delete();
+        element.seek(40);
+        trigger('loadedmetadata');
+        expect(adapter.setCurrentTime).not.toHaveBeenCalledWith(40);
+    });
+
+    it('does not seek when start position is disabled or duration is unknown', () => {
+        const { adapter, trigger } = createAudioAdapter();
+        new MusicElement(adapter, createDto()).play();
+        adapter.getReadyState = vi.fn(() => 0);
+        adapter.getDuration = vi.fn(() => Infinity);
+        new MusicElement(adapter, createDto({ startPositionMode: 'TIME', startPositionMax: 20 })).play();
+        trigger('loadedmetadata');
+        expect(adapter.setCurrentTime).not.toHaveBeenCalled();
+    });
+
+    it('does not seek a subsequent track even when its start position is configured', () => {
+        musicMocks.cookieGet.mockReturnValue('shared-token');
+        const { adapter, trigger } = createAudioAdapter();
+        adapter.getReadyState = vi.fn(() => 0);
+        new MusicElement(adapter, createDto({ startPositionMode: 'TIME', startPositionMin: 20, startPositionMax: 30 })).play(false);
+
+        trigger('loadedmetadata');
+        expect(adapter.setCurrentTime).not.toHaveBeenCalled();
+        expect(adapter.play).toHaveBeenCalledOnce();
+        expect(musicMocks.sendMessage).not.toHaveBeenCalled();
+    });
+
     it('handles an aborted pending play when audio is removed and allows another track to play', async () => {
         const { adapter } = createAudioAdapter();
         let rejectPlay!: (reason: unknown) => void;
@@ -245,7 +331,7 @@ describe('MusicElement', () => {
         trigger('timeupdate');
 
         expect(musicMocks.fadeStart).toHaveBeenCalledOnce();
-        expect(musicMocks.createPlaylistLink).toHaveBeenCalledWith(button);
+        expect(musicMocks.createPlaylistLink).toHaveBeenCalledWith(button, false);
         expect(adapter.removeEventListener).toHaveBeenCalledWith('timeupdate', expect.any(Function));
     });
 
@@ -269,7 +355,7 @@ describe('MusicElement', () => {
         vi.advanceTimersByTime(35);
 
         expect(adapter.remove).toHaveBeenCalledOnce();
-        expect(musicMocks.createPlaylistLink).toHaveBeenCalledWith(button);
+        expect(musicMocks.createPlaylistLink).toHaveBeenCalledWith(button, false);
     });
 
     it('defers fade-out for short tracks until the ended event', () => {
