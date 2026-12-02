@@ -44,6 +44,7 @@ from main.interface.ui.forms.general.SupportContactForm import SupportContactFor
 from main.domain.general.dto.SupportContactDto import SupportContactDto
 from main.domain.general.service.SupportContactService import SupportContactService
 from main.domain.general.service.FAQService import FAQService
+from main.domain.general.service.ChangelogService import ChangelogService, ChangelogUnavailable
 
 
 def error_404(request: HttpRequest, exception: Exception) -> HttpResponse:
@@ -81,6 +82,16 @@ def faq(request: HttpRequest) -> HttpResponse:
         "title": "FAQ",
         "faq_groups": FAQService().get_faqs(request.LANGUAGE_CODE),
     })
+
+
+@require_http_methods(['GET'])
+def changelog(request: HttpRequest) -> HttpResponse:
+    try:
+        changelog_html = ChangelogService().get_html()
+    except ChangelogUnavailable:
+        logger.exception("Unable to load the public changelog")
+        return render(request, "Html/General/changelog.html", {"unavailable": True}, status=503)
+    return render(request, "Html/General/changelog.html", {"changelog_html": changelog_html})
 
 
 @require_http_methods(['GET'])

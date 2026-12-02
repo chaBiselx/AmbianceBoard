@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AmbianceBoard\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-30 20:21+0000\n"
+"POT-Creation-Date: 2026-12-02 09:12+0000\n"
 "PO-Revision-Date: 2025-11-17 15:45+0000\n"
 "Last-Translator: AmbianceBoard Team\n"
 "Language-Team: French\n"
@@ -427,7 +427,7 @@ msgstr ""
 "Modifiez votre profil, vos préférences de notification, votre thème et les "
 "options de votre abonnement."
 
-#: main/interface/ui/controller/general/generalViews.py:131
+#: main/interface/ui/controller/general/generalViews.py:142
 msgid "views.support_contact.error_too_fast"
 msgstr "Veuillez patienter quelques secondes avant d'envoyer le formulaire."
 
@@ -599,7 +599,7 @@ msgstr ""
 "recherchesSélectionnez si necessaires des tags pour catégoriser votre "
 "soundboard pour les recherches"
 
-#: main/interface/ui/forms/private/PlaylistForm.py:147
+#: main/interface/ui/forms/private/PlaylistForm.py:151
 msgid "form.playlist.icon.invalid_format"
 msgstr "Seuls les fichiers image (%(extensions)s) sont autorisés."
 
@@ -1006,6 +1006,24 @@ msgstr ""
 msgid "template.429.hint"
 msgstr "Veuillez patienter quelques instants avant de réessayer."
 
+#: main/interface/ui/templates/Html/General/changelog.html:9
+msgid "changelog.title"
+msgstr "Historique des versions"
+
+#: main/interface/ui/templates/Html/General/changelog.html:10
+msgid "changelog.subtitle"
+msgstr ""
+"Découvrez les nouveautés, améliorations et corrections d’AmbianceBoard."
+
+#: main/interface/ui/templates/Html/General/changelog.html:13
+msgid "changelog.unavailable"
+msgstr ""
+"L’historique est temporairement indisponible. Veuillez réessayer plus tard."
+
+#: main/interface/ui/templates/Html/General/changelog.html:18
+msgid "changelog.source"
+msgstr "Consulter l’historique sur GitHub"
+
 #: main/interface/ui/templates/Html/General/faq.html:4
 msgid "faq.page_title"
 msgstr "FAQ - Soundboard JDR & outils pour Maître du Jeu | AmbianceBoard"
@@ -1036,7 +1054,7 @@ msgstr "Poser une question"
 
 #: main/interface/ui/templates/Html/General/faq.html:61
 #: main/interface/ui/templates/Html/General/home.html:184
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:19
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:21
 msgid "feedback.link"
 msgstr "Donner son avis"
 
@@ -2515,26 +2533,30 @@ msgid "template.footer.legal_notice"
 msgstr "Mention légal"
 
 #: main/interface/ui/templates/Html/partial/structure/footer/footer.html:15
+msgid "changelog.footer"
+msgstr "Historique des versions"
+
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:17
 msgid "template.footer.pricing"
 msgstr "Tarification"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:17
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:19
 msgid "template.footer.support"
 msgstr "Contact"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:28
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:30
 msgid "template.footer.social.discord"
 msgstr "Rejoindre AmbianceBoard sur Discord"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:31
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:33
 msgid "template.footer.social.youtube"
 msgstr "Voir AmbianceBoard sur YouTube"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:34
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:36
 msgid "template.footer.social.instagram"
 msgstr "Rejoindre AmbianceBoard sur instagram"
 
-#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:39
+#: main/interface/ui/templates/Html/partial/structure/footer/footer.html:41
 msgid "template.footer.social.github"
 msgstr "Consulter AmbianceBoard sur GitHub"
 
@@ -2650,6 +2672,19 @@ msgstr "Continuer"
 #: main/interface/ui/templates/socialaccount/login.html:20
 msgid "template.social.google.back"
 msgstr "Retour"
+
+#: main/interface/ui/templatetags/Seo.py:396
+msgid "changelog.seo.title"
+msgstr "Historique des versions | AmbianceBoard"
+
+#: main/interface/ui/templatetags/Seo.py:397
+msgid "changelog.seo.description"
+msgstr ""
+"Retrouvez les nouveautés, améliorations et corrections des versions "
+"d’AmbianceBoard."
+
+#~ msgid "template.playlist_preview.unavailable"
+#~ msgstr "Enregistrez la playlist et ajoutez au moins une piste."
 
 #~ msgid "template.home.community.title"
 #~ msgstr "Les sons de la communauté, prêts à jouer"

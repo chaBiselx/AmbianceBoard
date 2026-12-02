@@ -697,12 +697,13 @@ Sécurité
 Nouveautés
 - Ajout de lien permanent vers le site de feedback 
 - Ajout d'un nouveau systeme de personnalisation afin de pouvoir commencer en cours
+- Création d'une page de changelog
 
 Corrections
 - Correction d'un bug sur le dashboard pour le manager sur la selection de la période
 
 
-### X.Y.Z - Date
+### Majeur.Minor.Patch - Date
 Chaque future version utilisera ce format simple :
 Sécurité
 - … 

@@ -30,6 +30,7 @@ from main.TNR.TU.utils.cache.RedisCacheSystemTest import *
 
 
 from main.TNR.TU.Service.FailedLoginAttemptServiceTest import *
+from main.TNR.TU.Service.ChangelogServiceTest import *
 from main.TNR.TU.Service.MusicServiceTest import *
 from main.TNR.TU.Service.RandomizeTrackServiceTest import *
 from main.TNR.TU.Service.RGPDServiceNotActiveTest import *
@@ -116,6 +117,7 @@ from main.TNR.TI.routing.SupportContactRouteTest import *
 from main.TNR.TI.routing.RobotsTxtRouteTest import *
 from main.TNR.TI.routing.SitemapXmlRouteTest import *
 from main.TNR.TI.routing.FaqRouteTest import *
+from main.TNR.TI.routing.ChangelogRouteTest import *
 from main.TNR.TI.routing.LlmsTxtRouteTest import *
 
 # Routes d'authentification
