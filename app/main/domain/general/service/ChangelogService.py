@@ -58,7 +58,7 @@ class ChangelogService:
                     if len(content) > MAX_CHANGELOG_BYTES:
                         raise ValueError("Changelog exceeds the maximum size")
                 source = content.decode("utf-8")
-        except (requests.RequestException, UnicodeDecodeError, ValueError) as exc:
+        except (requests.RequestException, ValueError) as exc:
             raise ChangelogUnavailable("Unable to retrieve the changelog") from exc
 
         html = markdown.markdown(source, extensions=["extra", ChangelogListExtension()])
