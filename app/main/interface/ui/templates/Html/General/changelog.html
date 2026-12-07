@@ -1,0 +1,23 @@
+{% extends 'Html/partial/structure/base.html' %}
+{% load i18n %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9 col-xl-8">
+            <header class="text-center mb-5">
+                <h1 class="h2 mb-3">{% trans "changelog.title" %}</h1>
+                <p class="lead text-muted">{% trans "changelog.subtitle" %}</p>
+            </header>
+            {% if unavailable %}
+            <div class="alert alert-warning" role="alert">{% trans "changelog.unavailable" %}</div>
+            {% else %}
+            <article lang="fr">{{ changelog_html|safe }}</article>
+            {% endif %}
+            <p class="mt-4">
+                <a href="https://github.com/chaBiselx/AmbianceBoard/blob/master/TAGS.md">{% trans "changelog.source" %}</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

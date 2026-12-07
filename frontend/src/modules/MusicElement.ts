@@ -15,6 +15,7 @@ import ConsoleTesteur from '@/modules/General/ConsoleTesteur';
 import { MusicElementDTO } from '@/modules/MusicElementFactory';
 import { IAudioAdapter } from '@/modules/Audio/IAudioAdapter';
 import SoundEventBus from '@/modules/Script/SoundEventBus';
+import { StartPositionStrategySelector } from '@/modules/StartPositionStrategy';
 
 
 
@@ -32,6 +33,9 @@ class MusicElement {
     private readonly metadataAbort = new AbortController();
     private static readonly ENDED_CLEANUP_DELAY_MS = 35;
     private readonly audioAdapter: IAudioAdapter;
+    private startPositionMode = 'DISABLED';
+    private startPositionMin = 0;
+    private startPositionMax = 0;
     idPlaylist: string = '';
     playlistType: string = '';
     defaultVolume: number | null = null;
@@ -124,6 +128,9 @@ class MusicElement {
         this.idPlaylist = dto.idPlaylist;
         this.playlistLoop = dto.playlistLoop;
         this.delay = dto.delay;
+        this.startPositionMode = dto.startPositionMode ?? 'DISABLED';
+        this.startPositionMin = dto.startPositionMin ?? 0;
+        this.startPositionMax = dto.startPositionMax ?? 0;
         this.baseUrl = dto.baseUrl;
         this.durationRemainingTriggerNextMusic = dto.durationRemainingTriggerNextMusic;
         this.fadeOffOnStopDuration = dto.fadeOffOnStopDuration;
@@ -191,7 +198,21 @@ class MusicElement {
     public setSpecificMusic(baseUrl: string) {
         this.baseUrl = baseUrl;
         this.audioAdapter.setDatasetValue('baseurl', this.baseUrl);
-        this.audioAdapter.setSource(this.baseUrl);
+        if (this.WebSocketActive && !this.isSlave()) {
+            const source = new URL(this.baseUrl, globalThis.location.href);
+            source.searchParams.set('i', String(Date.now()));
+            this.audioAdapter.setSource(source.toString());
+        } else {
+            this.audioAdapter.setSource(this.baseUrl);
+        }
+    }
+
+    public seek(position: number): void {
+        const apply = () => {
+            if (!this.disposed && !this.removed) this.audioAdapter.setCurrentTime(position);
+        };
+        if (this.audioAdapter.getReadyState() >= 1) apply();
+        else this.listen('loadedmetadata', apply, { once: true });
     }
 
     /**
@@ -225,7 +246,7 @@ class MusicElement {
 
     }
 
-    public play() {
+    public play(applyStartPosition = true) {
         if (this.disposed) return;
         ConsoleTesteur.log('play_action');
 
@@ -237,6 +258,7 @@ class MusicElement {
         }
 
         this.nextLoopStarted = false;
+        if (applyStartPosition) this.applyStartPosition();
 
         this.listen('error', (e) => {
             this.handleAudioError(e);
@@ -286,6 +308,32 @@ class MusicElement {
             }
             ConsoleTraceServeur.error('playAudioError', error, this.idPlaylist);
         });
+    }
+
+    private applyStartPosition(): void {
+        if (this.startPositionMode !== 'PERCENT' && this.startPositionMode !== 'TIME') return;
+        const apply = () => {
+            if (this.disposed || this.removed) return;
+            const duration = this.audioAdapter.getDuration();
+            if (!Number.isFinite(duration) || duration <= 0) return;
+            const startTime = StartPositionStrategySelector.select(this.startPositionMode)
+                .calculate(duration, this.startPositionMin, this.startPositionMax);
+            if (startTime !== null) {
+                this.audioAdapter.setCurrentTime(startTime);
+                if (this.WebSocketActive && !this.isSlave()) {
+                    const playbackId = new URL(this.audioAdapter.getSource(), globalThis.location.href).searchParams.get('i');
+                    if (playbackId) {
+                        SharedSoundBoardWebSocket.getMasterInstance().sendMessage({
+                            type: 'music_seek',
+                            data: { playlist_uuid: this.idPlaylist, playback_id: playbackId, position: startTime },
+                        });
+                    }
+                }
+            }
+        };
+
+        if (this.audioAdapter.getReadyState() >= 1) apply();
+        else this.listen('loadedmetadata', apply, { once: true });
     }
 
     private disactiveButtonPlaylist() {
@@ -412,7 +460,7 @@ class MusicElement {
             const delaiFadeOff = this.fadeOutDeferredToEnded ? 0 : this.fadeOutDuration;
             
             this.applyDelay(
-                () => { SoundBoardManager.createPlaylistLink(buttonPlaylist); },
+                () => { SoundBoardManager.createPlaylistLink(buttonPlaylist, false); },
                 delaiFadeOff
             );
 

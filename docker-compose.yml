@@ -27,7 +27,7 @@ services:
       - ./app/mediafiles:/srv/media:ro
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.static.rule=(Host(`localhost`) || Host(`ambianceboard`)) && (PathPrefix(`/static/`) || PathPrefix(`/media/`))"
+      - "traefik.http.routers.static.rule=(Host(`localhost`) || Host(`ambianceboard`) || Host(`192.168.1.14`)) && (PathPrefix(`/static/`) || PathPrefix(`/media/`))"
       - "traefik.http.routers.static.entrypoints=web"
       - "traefik.http.routers.static.priority=20"
       - "traefik.http.services.static.loadbalancer.server.port=8080"
@@ -68,6 +68,7 @@ services:
       - RUNCRON=0
       - DAPHNE=0
       - TRANSLATION=1
+      - "DJANGO_ALLOWED_HOSTS=${DJANGO_ALLOWED_HOSTS:-localhost 127.0.0.1 [::1]} 192.168.1.14"
       - MUSIC_LABELER_URL=${MUSIC_LABELER_URL}
       - MUSIC_LABELER_TOKEN=${MUSIC_LABELER_TOKEN}
     depends_on:
@@ -85,7 +86,7 @@ services:
       start_period: 30s
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.back.rule=Host(`localhost`) || Host(`ambianceboard`)"
+      - "traefik.http.routers.back.rule=Host(`localhost`) || Host(`ambianceboard`) || Host(`192.168.1.14`)"
       - "traefik.http.routers.back.entrypoints=web"
       - "traefik.http.middlewares.back-buffering.buffering.maxRequestBodyBytes=32505856"
       - "traefik.http.routers.back.middlewares=back-buffering"

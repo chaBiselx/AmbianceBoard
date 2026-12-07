@@ -7,14 +7,16 @@ const mocks = vi.hoisted(() => ({
     initializeWarmup: vi.fn(),
     log: vi.fn(),
     error: vi.fn(),
+    createMusic: vi.fn(),
+    updateVolume: vi.fn(),
 }));
 
 vi.mock('@/modules/General/Cookie', () => ({ default: { get: vi.fn() } }));
 vi.mock('@/modules/ButtonPlaylist', () => ({
     ButtonPlaylistFinder: { search: mocks.searchPlaylist },
 }));
-vi.mock('@/modules/MusicElementFactory', () => ({ MusicElementFactory: {} }));
-vi.mock('@/modules/UpdateVolumeElement', () => ({ default: class {} }));
+vi.mock('@/modules/MusicElementFactory', () => ({ MusicElementFactory: { fromButtonPlaylist: mocks.createMusic } }));
+vi.mock('@/modules/UpdateVolumeElement', () => ({ default: class { update = mocks.updateVolume; } }));
 vi.mock('@/modules/SoundBoardManager', () => ({ SoundBoardManager: {} }));
 vi.mock('@/modules/MixerElement', () => ({ MixerElement: class {} }));
 vi.mock('@/modules/UpdateVolumePlaylist', () => ({ UpdateVolumePlaylist: class {} }));
@@ -102,5 +104,22 @@ describe('SharedSoundBoardWebSocket', () => {
         expect(document.getElementById('shared-board-refresh')?.innerHTML).toBe('');
         expect(mocks.addEventListenerDom).toHaveBeenCalledOnce();
         expect(mocks.initializeWarmup).toHaveBeenCalledOnce();
+    });
+
+    it('seeks only the matching shared playback', () => {
+        const music = { addToDOM: vi.fn(), setSpecificMusic: vi.fn(), play: vi.fn(), seek: vi.fn() };
+        mocks.createMusic.mockReturnValue(music);
+        mocks.searchPlaylist.mockReturnValue({ active: vi.fn() });
+        const receive = (type: string, data: object) => FakeWebSocket.current?.onmessage?.({
+            data: JSON.stringify({ type, data }),
+        } as MessageEvent);
+
+        receive('music_start', { playlist_uuid: 'track-1', url_music: '/track', playback_id: '123' });
+        receive('music_seek', { playlist_uuid: 'track-1', playback_id: 'old', position: 15 });
+        receive('music_seek', { playlist_uuid: 'track-1', playback_id: '123', position: -1 });
+        expect(music.seek).not.toHaveBeenCalled();
+        receive('music_seek', { playlist_uuid: 'track-1', playback_id: '123', position: 0 });
+        expect(music.seek).toHaveBeenCalledExactlyOnceWith(0);
+        expect(music.play).toHaveBeenCalledWith(false);
     });
 });

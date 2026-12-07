@@ -7,13 +7,13 @@ import UpdateVolumeElement from '@/modules/UpdateVolumeElement';
 
 
 class SoundBoardManager {
-    static createPlaylistLink(buttonPlaylist: ButtonPlaylist) {
+    static createPlaylistLink(buttonPlaylist: ButtonPlaylist, applyStartPosition = true) {
         ConsoleTesteur.log('createPlaylistLink', buttonPlaylist);
 
         const musicElement = MusicElementFactory.fromButtonPlaylist(buttonPlaylist);
         (new UpdateVolumeElement(musicElement)).update();
         musicElement.addToDOM();
-        musicElement.play();
+        musicElement.play(applyStartPosition);
     }
 
     static addPlaylist(buttonPlaylist: ButtonPlaylist) {

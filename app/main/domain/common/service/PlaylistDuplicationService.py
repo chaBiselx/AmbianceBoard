@@ -124,6 +124,9 @@ class PlaylistDuplicationService:
             is_copiable=False,  # La copie n'est pas copiable par défaut
             useSpecificDelay=self.source_playlist.useSpecificDelay,
             maxDelay=self.source_playlist.maxDelay,
+            start_position_mode=self.source_playlist.start_position_mode,
+            start_position_min=self.source_playlist.start_position_min,
+            start_position_max=self.source_playlist.start_position_max,
             fadeIn=self.source_playlist.fadeIn,
             fadeOut=self.source_playlist.fadeOut,
         )

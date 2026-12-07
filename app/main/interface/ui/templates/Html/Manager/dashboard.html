@@ -23,9 +23,9 @@
                 <h3>Paramètre</h3>
                 <div class="row">
                     <div class="col-12 col-md-4 col-xl-2 form-group">
-                        <form method="GET" action="{% url 'managerDashboard' %}">
+                        <form method="GET" action="{% url 'managerDashboard' %}" data-filter-form>
                             <label for="periode-chart">Période</label>
-                            <select name="periode-chart" id="periode-chart" class="form-select" onchange="this.form.submit()">
+                            <select name="periode-chart" id="periode-chart" class="form-select" data-filter-select>
                                 {% for value, label in selectPeriods.items %}
                                 <option value="{{ value }}" {% if value == periode_chart %}selected{% endif %}>{{ label }}</option>
                                 {% endfor %}
