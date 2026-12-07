@@ -30,6 +30,10 @@ Fiabilité & Confiance
 ------------------------------
 ## Historique
 
+### 0.6.2 - 2026/12 :
+Modifications
+- Changement de sens pour le changelog
+
 ### 0.6.1 - 2026/12 :
 Sécurité
 - Mise à jour de sécurité
