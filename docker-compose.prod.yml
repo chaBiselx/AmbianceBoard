@@ -288,7 +288,7 @@ services:
 
   graylog:
     # graylog/graylog:7.2
-    image: graylog/graylog@sha256:ab6bff1cb38d3aeee5273d71af76a453fcd2884035d417c0b2012551818f21dc
+    image: graylog/graylog@sha256:6aa8a8f968b1599118c8d0a11cff39ed0863b93b228ff27811466a46d56ad77a
     ports:
       - "${GRAYLOG_PORT}:9000"
       - "${GRAYLOG_GELF_PORT}:12201/udp"
