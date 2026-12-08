@@ -34,6 +34,9 @@ Fiabilité & Confiance
 Modifications
 - Changement de sens pour le changelog
 
+Fiabilité & Confiance
+- Mise en place d'un outils de monitoring afin de voir les ressources de l'infra
+
 ### 0.6.1 - 2026/12 :
 Sécurité
 - Mise à jour de sécurité

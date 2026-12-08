@@ -1,0 +1,6 @@
+apiVersion: 1
+
+# Remove the previously provisioned test alert from Grafana's database.
+# deleteRules:
+#   - orgId: 1
+#     uid: test-high-cpu-usage

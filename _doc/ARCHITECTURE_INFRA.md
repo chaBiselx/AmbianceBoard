@@ -16,6 +16,7 @@ flowchart LR
             Redis[("Redis")]
             Rabbit[("RabbitMQ")]
             Labeler["Music Labeler"]
+            NodeProd["Node Exporter<br/>production"]
             Graylog["Graylog"]
             Mongo[("MongoDB")]
             OpenSearch[("OpenSearch")]
@@ -34,15 +35,19 @@ flowchart LR
     end
 
     subgraph MiniPC["Mini PC — supervision et sauvegardes"]
+        subgraph Dev["Docker Compose développement"]
+            NodeDev["Node Exporter<br/>development"]
+        end
+
         subgraph Monitoring["Supervision"]
             Grafana["Grafana"]
             Prom["Prometheus"]
-            Node["Node Exporter local"]
             Cadvisor["cAdvisor local"]
             Blackbox["Blackbox Exporter"]
 
             Grafana -->|interroge| Prom
-            Prom -->|scrape local| Node
+            Prom -->|scrape local| NodeDev
+            Prom -->|scrape via WireGuard| NodeProd
             Prom -->|scrape local| Cadvisor
             Prom -->|sondes HTTP| Blackbox
         end

@@ -313,6 +313,42 @@ services:
       - "traefik.http.routers.log-monitoring.tls.certresolver=le"
       - "traefik.http.services.log-monitoring.loadbalancer.server.port=9000"
 
+  # Monitoring services 
+  node-exporter:  # Export metrics from the host machine to Prometheus
+    image: prom/node-exporter:latest
+    container_name: ambianceboard-node-exporter
+    restart: unless-stopped
+    pid: host
+    command:
+      - --path.procfs=/host/proc
+      - --path.sysfs=/host/sys
+      - --path.rootfs=/host
+      - --web.listen-address=:9100
+    volumes:
+      - /:/host:ro,rslave
+    ports:
+      - "${NODE_EXPORTER_BIND_IP:?Set NODE_EXPORTER_BIND_IP to the VPS WireGuard IP}:${NODE_EXPORTER_PORT:-9100}:9100"
+
+  cadvisor: # Export metrics from the host machine to Prometheus
+    image: ghcr.io/google/cadvisor:ddc2d54-ddc2d54b368b1b68df8c40a675281480403bd5f1
+    container_name: ambianceboard-cadvisor
+    restart: unless-stopped
+    privileged: true
+    command:
+      - --port=8080
+      - --docker_only=true
+      - --housekeeping_interval=30s
+    volumes:
+      - /:/rootfs:ro,rslave
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
+    devices:
+      - /dev/kmsg:/dev/kmsg
+    ports:
+      - "${CADVISOR_BIND_IP:?Set CADVISOR_BIND_IP to the VPS WireGuard IP}:${CADVISOR_PORT:-8080}:8080"
+
 
 volumes:
   db-data-pg19: null
