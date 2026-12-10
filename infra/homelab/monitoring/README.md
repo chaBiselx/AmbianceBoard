@@ -63,10 +63,10 @@ Docker Compose injecte les variables du `.env` dans les configurations Prometheu
 Configurer `ALERT_EMAIL` et les paramètres SMTP dans `.env` pour les alertes.
 `SMTP_HOST` doit inclure le port, par exemple `smtp.gmail.com:587`.
 Le point de contact envoie les alertes par email et Discord : définir aussi
-`DISCORD_WEBHOOK_URL` dans `.env`.
-La règle CPU Grafana utilise la source Prometheus et ne s'applique qu'à
-`production`; l'hôte `development` n'est pas alerté. Elle est évaluée toutes les
-20 secondes.
+`DISCORD_WEBHOOK_URL` dans `.env`. Les règles Grafana surveillent l'occupation
+de la partition racine (`/`) : alerte au-dessus de 80 % en `production` et de
+90 % en `development`, si le seuil est dépassé pendant une minute. Elles
+s'appuient sur les labels d'environnement des cibles Node Exporter.
 
 Pour un volume Grafana existant, renseigner dans `GRAFANA_PROMETHEUS_UID` l'UID
 de la source Prometheus déjà créée, plutôt que la valeur `prometheus` utilisée
@@ -155,3 +155,9 @@ docker compose down -v              # SUPPRIME les données persistantes
 ```
 
 Ne lance pas `docker compose down -v` sauf si tu veux réellement effacer l'historique Prometheus et la configuration Grafana.
+
+
+pour recharger le provisionning des alertes. la commande va demander le MDP Admin
+```bash
+curl --fail -X POST --user admin http://192.168.1.14:3002/api/admin/provisioning/alerting/reload
+```

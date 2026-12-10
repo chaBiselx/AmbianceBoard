@@ -1,6 +1,186 @@
+# Version du format de provisionnement des règles d'alerte Grafana.
 apiVersion: 1
 
-# Remove the previously provisioned test alert from Grafana's database.
-# deleteRules:
-#   - orgId: 1
-#     uid: test-high-cpu-usage
+groups:
+  # Groupe d'alertes pour les seuils d'espace disque.
+  - orgId: 1
+    # Nom technique du groupe, dossier Grafana et intervalle d'évaluation.
+    name: disk-space
+    folder: Infrastructure
+    interval: 30m
+    rules:
+      # uid: identifiant stable de la règle ; title: libellé affiché dans Grafana.
+      - uid: disk-space-production-80
+        title: Espace disque > 80% - VPS production
+        # B est la condition finale. Elle doit être vraie pour déclencher l'alerte.
+        condition: B
+        data:
+          # A calcule le pourcentage occupé de la partition racine en production.
+          - refId: A
+            # Fenêtre temporelle des données lues : 5 minutes jusqu'à maintenant.
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: ${GRAFANA_PROMETHEUS_UID}
+            model:
+              datasource:
+                type: prometheus
+                uid: ${GRAFANA_PROMETHEUS_UID}
+              editorMode: code
+              expr: 100 * (1 - node_filesystem_avail_bytes{environment="production",mountpoint="/",fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{environment="production",mountpoint="/",fstype!~"tmpfs|overlay"})
+              instant: true
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params:
+                      - 80
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - A
+                  reducer:
+                    type: last
+                  type: query
+              datasource:
+                type: __expr__
+                uid: __expr__
+              expression: A
+              refId: B
+              type: classic_conditions
+        for: 30m
+        noDataState: NoData
+        execErrState: Error
+        annotations:
+          summary: La partition racine du VPS de production depasse 80% d'occupation.
+          description: Verifier l'espace disponible sur le VPS de production.
+        # Environnement de routage et niveau d'importance de l'incident.
+        labels:
+          environment: production
+          severity: warning
+        # false = règle active ; true = règle désactivée temporairement.
+        isPaused: false
+
+      # Règle distincte pour le serveur de développement, avec un seuil plus haut.
+      - uid: disk-space-development-90
+        title: Espace disque > 90% - serveur de developpement
+        # B applique la comparaison sur le pourcentage calculé par A.
+        condition: B
+        data:
+          # A cible uniquement les métriques étiquetées environment="development".
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: ${GRAFANA_PROMETHEUS_UID}
+            model:
+              datasource:
+                type: prometheus
+                uid: ${GRAFANA_PROMETHEUS_UID}
+              editorMode: code
+              expr: 100 * (1 - node_filesystem_avail_bytes{environment="development",mountpoint="/",fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{environment="development",mountpoint="/",fstype!~"tmpfs|overlay"})
+              instant: true
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params:
+                      - 90
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - A
+                  reducer:
+                    type: last
+                  type: query
+              datasource:
+                type: __expr__
+                uid: __expr__
+              expression: A
+              refId: B
+              type: classic_conditions
+        # gt 90 avec for 30m signifie : alerte après 30 minutes au-dessus de 90%.
+        for: 30m
+        noDataState: NoData
+        execErrState: Error
+        annotations:
+          summary: La partition racine du serveur de developpement depasse 90% d'occupation.
+          description: Verifier l'espace disponible sur le serveur de developpement.
+        labels:
+          environment: development
+          severity: warning
+        isPaused: false
+
+  # Groupe d'alertes pour la consommation mémoire.
+  - orgId: 1
+    name: memory-usage
+    folder: Infrastructure
+    interval: 1m
+    rules:
+      # uid stable, seuil mémoire à 95% et alerte limitée au VPS de production.
+      - uid: memory-usage-production-95
+        title: RAM utilisee > 95% - VPS production
+        # B compare le pourcentage de mémoire utilisée calculé par A.
+        condition: B
+        data:
+          # A transforme la mémoire disponible et totale en pourcentage utilisé.
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: ${GRAFANA_PROMETHEUS_UID}
+            model:
+              datasource:
+                type: prometheus
+                uid: ${GRAFANA_PROMETHEUS_UID}
+              editorMode: code
+              expr: 100 * (1 - node_memory_MemAvailable_bytes{environment="production"} / node_memory_MemTotal_bytes{environment="production"})
+              instant: true
+              intervalMs: 1000
+              maxDataPoints: 43200
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              conditions:
+                - evaluator:
+                    params:
+                      - 95
+                    type: gt
+                  operator:
+                    type: and
+                  query:
+                    params:
+                      - A
+                  reducer:
+                    type: last
+                  type: query
+              datasource:
+                type: __expr__
+                uid: __expr__
+              expression: A
+              refId: B
+              type: classic_conditions
+        # Confirmation requise pendant 5 minutes avant envoi de l'alerte.
+        for: 5m
+        noDataState: NoData
+        execErrState: Error
+        annotations:
+          summary: La RAM utilisee du VPS de production depasse 95%.
+          description: Verifier la consommation memoire sur le VPS de production.
+        labels:
+          environment: production
+          severity: warning
+        isPaused: false
