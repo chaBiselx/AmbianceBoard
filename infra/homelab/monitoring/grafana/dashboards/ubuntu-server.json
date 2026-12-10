@@ -146,7 +146,7 @@
       "type": "timeseries",
       "title": "Docker - m\u00e9moire par conteneur",
       "gridPos": {
-        "x": 0,
+        "x": 12,
         "y": 12,
         "w": 12,
         "h": 8
@@ -170,7 +170,7 @@
       "type": "timeseries",
       "title": "Docker - CPU par conteneur (%)",
       "gridPos": {
-        "x": 12,
+        "x": 0,
         "y": 12,
         "w": 12,
         "h": 8
