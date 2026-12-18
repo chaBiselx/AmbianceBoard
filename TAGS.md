@@ -31,6 +31,9 @@ Fiabilité & Confiance
 ## Historique
 
 ### 0.6.2 - 2026/12 :
+Sécurité
+- Création d'un script pour mettre à jour automatiquement les dépendances à jours 
+
 Modifications
 - Changement de sens pour le changelog
 

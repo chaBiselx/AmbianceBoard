@@ -79,6 +79,41 @@ images-size:
 	@docker compose config --images | xargs docker image inspect --format '{{.Size}}' 2>/dev/null | \
 		awk '{sum+=$$1} END {printf "%.2f MB\n", sum/1024/1024}'
 
+## —— MISE À JOUR  ————————————————————————————————————————————————————————————————
+UPDATE_DEP_FORCE := $(filter --force,$(MAKECMDGOALS))
+
+ifneq ($(UPDATE_DEP_FORCE),)
+ifeq ($(filter update-dep,$(MAKECMDGOALS)),)
+$(error --force doit être utilisé avec update-dep : make update-dep -- --force)
+endif
+endif
+
+ifeq ($(UPDATE_DEP_FORCE),)
+UPDATE_DEP_BACK_AGE_PREFIX = /opt/pdm-venv/bin/pdm config strategy.exclude-newer 3d &&
+UPDATE_DEP_LABELER_AGE_PREFIX = /opt/venv/bin/pdm config strategy.exclude-newer 3d &&
+UPDATE_DEP_NPM_AGE_ARG = --before=$$(date -u -d -3days +%Y-%m-%dT%H:%M:%SZ)
+else
+UPDATE_DEP_BACK_AGE_PREFIX =
+UPDATE_DEP_LABELER_AGE_PREFIX =
+UPDATE_DEP_NPM_AGE_ARG =
+endif
+
+.PHONY: update-dep --force
+update-dep:
+	@# Help: Mettre à jour les dépendances (3 jours minimum ; ignorer avec make update-dep -- --force)
+	@echo "$(GREEN)Mise à jour des dépendances Python du backend...$(NC)"
+	@docker compose run --rm --no-deps --entrypoint sh back -c '$(UPDATE_DEP_BACK_AGE_PREFIX) exec /opt/pdm-venv/bin/pdm update -d --update-all --unconstrained --no-sync'
+	@echo "$(GREEN)Mise à jour des dépendances Python du music-labeler...$(NC)"
+	@docker compose run --rm --no-deps --entrypoint sh music-labeler -c '$(UPDATE_DEP_LABELER_AGE_PREFIX) exec /opt/venv/bin/pdm update -d --update-all --unconstrained --no-sync'
+	@echo "$(GREEN)Mise à jour des dépendances npm du frontend...$(NC)"
+	@docker compose run --rm --no-deps --entrypoint sh front -c 'exec npm update --package-lock-only $(UPDATE_DEP_NPM_AGE_ARG)'
+	@echo "$(GREEN)Dépendances et fichiers de verrouillage mis à jour.$(NC)"
+	make restart
+
+--force:
+	@:
+
+
 ## —— DEBUG  ————————————————————————————————————————————————————————————————
 debug-fix-front-perms:
 	@# Help: Réparer les permissions du frontend (node_modules) pour l'utilisateur node
