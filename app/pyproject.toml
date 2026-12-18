@@ -7,24 +7,24 @@ authors = [
     {name = "Charles BISELX",email = "cha.biselx@gmail.com"},
 ]
 dependencies = [
-    "Django==6.1.1",
-    "django-crontab==0.7.1",
-    "django-ratelimit==4.1",
-    "gunicorn==26.2.0",
-    "psycopg2-binary==2.9.12",
-    "pillow==13.0.0",
-    "mutagen==1.47.0",
-    "PyAudio==0.2.14",
-    "celery[redis]",
-    "kombu",
-    "channels[daphne]",
-    "channels-redis",
-    "django-encrypted-model-fields==0.6.5",
-    "requests==2.34.2",
-    "bleach==6.4.0",
+    "Django>=6.1.4",
+    "django-crontab>=0.7.1",
+    "django-ratelimit>=4.1.0",
+    "gunicorn>=27.0.1",
+    "psycopg2-binary>=2.9.13",
+    "pillow>=13.0.0",
+    "mutagen>=1.48.1",
+    "PyAudio>=0.2.14",
+    "celery[redis]>=5.7.0",
+    "kombu>=5.7.0",
+    "channels[daphne]>=4.3.2",
+    "channels-redis>=4.3.0",
+    "django-encrypted-model-fields>=1.2.0",
+    "requests>=2.34.2",
+    "bleach>=6.4.0",
     "Markdown>=3.11.4",
-    "django-allauth[socialaccount]==65.19.1",
-    "yt-dlp==2026.8.19",
+    "django-allauth[socialaccount]>=65.23.2",
+    "yt-dlp>=2026.12.12",
 ]
 readme = "README.md"
 license = {text = "MIT"}
@@ -35,8 +35,8 @@ distribution = false
 
 [dependency-groups]
 dev = [
-    "django-debug-toolbar==7.0.0",
-    "coverage",
+    "django-debug-toolbar>=9.0.0",
+    "coverage>=7.18.0",
 ]
 
 [build-system]

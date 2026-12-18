@@ -1,0 +1,19 @@
+# Canaux de notification pour les alertes Grafana
+# Les variables d'environnement sont définies dans .env
+apiVersion: 1
+
+contactPoints:
+  - orgId: 1
+    name: "email-notification"
+    receivers:
+      - uid: email-notification
+        type: email
+        settings:
+          addresses: $ALERT_EMAIL
+        disableResolveMessage: false
+
+      - uid: discord-notification
+        type: discord
+        settings:
+          url: $DISCORD_WEBHOOK_URL
+        disableResolveMessage: false

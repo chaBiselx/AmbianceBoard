@@ -320,3 +320,33 @@ systemctl --user daemon-reload
 systemctl --user enable --now cron_job.timer
 systemctl --user list-timers --all --no-pager
 ```
+
+### 6. conclusion 
+
+schéma : 
+
+```mermaid
+flowchart LR
+    Timer["cron_job.timer<br/>02:30 quotidien<br/>Persistent=true"]
+    Service["cron_job.service<br/>oneshot"]
+    Creds["Credentials chiffrés<br/>systemd-creds<br/>ssh-agent"]
+    Script["backup-homelab.sh<br/>pg_dump + rsync"]
+
+
+    subgraph Sources["Sources sur le VPS"]
+        DB[("PostgreSQL<br/>docker compose exec -T db")]
+        Media[("mediafiles")]
+    end
+
+    subgraph Destinations["Stockage local sur le Mini PC"]
+        LocalDB[("backups-bdd<br/>fichiers .dump")]
+        LocalMedia[("mediafiles sauvegardés")]
+    end
+
+    Timer -->|déclenche| Service
+    Service -->|charge| Creds
+    Service -->|exécute| Script
+    Script <-->|SSH via WireGuard| Sources
+    Script -->|dump PostgreSQL format custom| LocalDB
+    Script -->|rsync via SSH/WireGuard| LocalMedia
+```

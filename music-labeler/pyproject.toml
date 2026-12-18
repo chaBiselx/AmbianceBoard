@@ -7,22 +7,22 @@ authors = [
     {name = "Charles BISELX",email = "cha.biselx@gmail.com"},
 ]
 dependencies = [
-    "fastapi==0.140.13",
-    "uvicorn[standard]==0.52.0",
-    "transformers==5.14.1",
-    "soundfile==0.14.0",
-    "python-multipart==0.0.32",
-    "numpy==2.5.1",
-    "scipy==1.18.0",
-    "torch==2.13.0+cpu",
+    "fastapi>=0.168.3",
+    "uvicorn[standard]>=0.58.0",
+    "transformers>=5.27.1",
+    "soundfile>=0.14.0",
+    "python-multipart>=0.0.36",
+    "numpy>=2.5.5",
+    "scipy>=1.18.1",
+    "torch>=2.16.0",
 ]
 readme = "README.md"
 license = {text = "MIT"}
 
 [dependency-groups]
 dev = [
-    "pytest==9.1.1",
-    "pytest-cov==7.0.0",
+    "pytest>=9.2.0",
+    "pytest-cov>=7.1.0",
 ]
 
 [tool.pdm]

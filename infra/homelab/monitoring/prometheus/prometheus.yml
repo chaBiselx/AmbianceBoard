@@ -1,0 +1,52 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: prometheus
+    static_configs:
+      - targets: ["127.0.0.1:${PROMETHEUS_PORT}"]
+
+  - job_name: node-development
+    static_configs:
+      - targets: ["127.0.0.1:${NODE_EXPORTER_PORT}"]
+        labels:
+          environment: development
+          host: mini-pc
+
+  - job_name: node-production
+    static_configs:
+      - targets: ["${PROD_NODE_EXPORTER_TARGET:?Set PROD_NODE_EXPORTER_TARGET in .env}"]
+        labels:
+          environment: production
+          host: vps
+
+  - job_name: cadvisor
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["127.0.0.1:${CADVISOR_PORT}"]
+        labels:
+          environment: development
+          host: mini-pc
+
+  - job_name: cadvisor-production
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["${PROD_CADVISOR_TARGET:?Set PROD_CADVISOR_TARGET in .env}"]
+        labels:
+          environment: production
+          host: vps
+
+  - job_name: application-healthcheck
+    metrics_path: /probe
+    params:
+      module: [http_2xx]
+    static_configs:
+      - targets: ["${HEALTHCHECK_TARGETS}"]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: 127.0.0.1:${BLACKBOX_EXPORTER_PORT}
