@@ -30,9 +30,13 @@ Fiabilité & Confiance
 ------------------------------
 ## Historique
 
+### 0.6.4 - 2026/12 :
+Corrections
+- Correction CI/CD
+
 ### 0.6.3 - 2026/12 :
 Corrections
-- Corection CI/CD
+- Correction CI/CD
 
 ### 0.6.2 - 2026/12 :
 Sécurité
