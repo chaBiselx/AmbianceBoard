@@ -5,7 +5,7 @@
 groups = ["default", "dev"]
 strategy = ["inherit_metadata"]
 lock_version = "4.5.1"
-content_hash = "sha256:aedfe78e2ecad20acf4d0fbfe2679144a7d4d6c86569e5ec588bd4d8c403f49d"
+content_hash = "sha256:00d473ccd62b3e1abbe42302255f297c10df7655e78f7d4ce28cc476db73d006"
 
 [[metadata.targets]]
 requires_python = "==3.14.*"
@@ -530,7 +530,7 @@ files = [
 
 [[package]]
 name = "django-allauth"
-version = "65.23.2"
+version = "65.23.3"
 requires_python = ">=3.11"
 summary = "Integrated set of Django applications addressing authentication, registration, account management as well as 3rd party (social) account authentication."
 groups = ["default"]
@@ -539,26 +539,26 @@ dependencies = [
     "asgiref>=3.8.1",
 ]
 files = [
-    {file = "django_allauth-65.23.2-py3-none-any.whl", hash = "sha256:e2e4d20f5a177772bf3f79955c722b7ac64b956946396b792a7b2e09eafe99a4"},
-    {file = "django_allauth-65.23.2.tar.gz", hash = "sha256:cd5be8fee121e25c67646cbf2ea1bfe4dde44553977829c1881087b65ed05c5f"},
+    {file = "django_allauth-65.23.3-py3-none-any.whl", hash = "sha256:02245147372d94304f7767ecd518df32ecc42241707cd6f2c9d4a8cf1412222b"},
+    {file = "django_allauth-65.23.3.tar.gz", hash = "sha256:f95ba11076a8e45589fee1732e881b27563453b19d1fd58814506f3fb4b76487"},
 ]
 
 [[package]]
 name = "django-allauth"
-version = "65.23.2"
+version = "65.23.3"
 extras = ["socialaccount"]
 requires_python = ">=3.11"
 summary = "Integrated set of Django applications addressing authentication, registration, account management as well as 3rd party (social) account authentication."
 groups = ["default"]
 dependencies = [
-    "django-allauth==65.23.2",
+    "django-allauth==65.23.3",
     "oauthlib<5,>=4.0.1",
     "pyjwt[crypto]<3,>=2.0",
     "requests<3,>=2.0.0",
 ]
 files = [
-    {file = "django_allauth-65.23.2-py3-none-any.whl", hash = "sha256:e2e4d20f5a177772bf3f79955c722b7ac64b956946396b792a7b2e09eafe99a4"},
-    {file = "django_allauth-65.23.2.tar.gz", hash = "sha256:cd5be8fee121e25c67646cbf2ea1bfe4dde44553977829c1881087b65ed05c5f"},
+    {file = "django_allauth-65.23.3-py3-none-any.whl", hash = "sha256:02245147372d94304f7767ecd518df32ecc42241707cd6f2c9d4a8cf1412222b"},
+    {file = "django_allauth-65.23.3.tar.gz", hash = "sha256:f95ba11076a8e45589fee1732e881b27563453b19d1fd58814506f3fb4b76487"},
 ]
 
 [[package]]
@@ -701,13 +701,13 @@ files = [
 
 [[package]]
 name = "markdown"
-version = "3.11.4"
+version = "3.11.5"
 requires_python = ">=3.11"
 summary = "Python implementation of John Gruber's Markdown."
 groups = ["default"]
 files = [
-    {file = "markdown-3.11.4-py3-none-any.whl", hash = "sha256:2e30b19cead1968f391206e184ca67dfe6805c2eb8f383fb07b4dc90f8288075"},
-    {file = "markdown-3.11.4.tar.gz", hash = "sha256:c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead"},
+    {file = "markdown-3.11.5-py3-none-any.whl", hash = "sha256:4bf779938bcae68e41a4dafe94d1162e15ceb29ef2812d2507642c82bc608151"},
+    {file = "markdown-3.11.5.tar.gz", hash = "sha256:83f67474e06186dd2e60ff10c324dcdb90342479a83d9d16413b39ab3e4899d8"},
 ]
 
 [[package]]
@@ -1030,13 +1030,13 @@ files = [
 
 [[package]]
 name = "txaio"
-version = "26.11.1"
-requires_python = ">=3.11"
+version = "26.12.1"
+requires_python = ">=3.12"
 summary = "Compatibility API between asyncio/Twisted/Trollius"
 groups = ["default"]
 files = [
-    {file = "txaio-26.11.1-py3-none-any.whl", hash = "sha256:c0f8f8d3571112ada72dbb4d2282dc9aca895e392283c2a63eb301386375e072"},
-    {file = "txaio-26.11.1.tar.gz", hash = "sha256:036e11153f7cf73351ad4d001dbda3b139941cac0708a39b8fb663482383d3d9"},
+    {file = "txaio-26.12.1-py3-none-any.whl", hash = "sha256:3070706cd127ebbca058f4f89e8740d49bada01853707733a112a2f2bc95b0cc"},
+    {file = "txaio-26.12.1.tar.gz", hash = "sha256:00b0da63035300c8b678b68aee4a8eaa6532e14c9452936967169bb22a691ab1"},
 ]
 
 [[package]]

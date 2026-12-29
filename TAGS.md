@@ -31,6 +31,9 @@ Fiabilité & Confiance
 ## Historique
 
 ### 0.6.6 - 2026/12 :
+Sécurité
+- Mise à jours des dépendances
+
 Corrections
 - Changement de formule pour le calcul du CPU pour le monitoring 
 

@@ -22,8 +22,8 @@ dependencies = [
     "django-encrypted-model-fields>=1.2.0",
     "requests>=2.34.2",
     "bleach>=6.4.0",
-    "Markdown>=3.11.4",
-    "django-allauth[socialaccount]>=65.23.2",
+    "Markdown>=3.11.5",
+    "django-allauth[socialaccount]>=65.23.3",
     "yt-dlp>=2026.12.12",
 ]
 readme = "README.md"
