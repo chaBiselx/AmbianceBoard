@@ -30,6 +30,10 @@ Fiabilité & Confiance
 ------------------------------
 ## Historique
 
+### 0.6.6 - 2026/12 :
+Corrections
+- Changement de formule pour le calcul du CPU pour le monitoring 
+
 ### 0.6.5 - 2026/12 :
 Corrections
 - Correction CI/CD

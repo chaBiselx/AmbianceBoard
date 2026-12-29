@@ -27,7 +27,7 @@
       },
       "targets": [
         {
-          "expr": "100 * (1 - avg(rate(node_cpu_seconds_total{mode=\"idle\",environment=\"production\"}[5m])))",
+          "expr": "100 * sum(rate(node_cpu_seconds_total{job=\"node-production\",mode!=\"idle\"}[2m])) / sum(rate(node_cpu_seconds_total{job=\"node-production\"}[2m]))",
           "refId": "A"
         }
       ],
