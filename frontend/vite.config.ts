@@ -1,5 +1,6 @@
 /// <reference types="vitest" />
 import { defineConfig, loadEnv } from 'vite';
+import { configDefaults } from 'vitest/config';
 import { resolve } from 'path';
 import { fileURLToPath, URL } from 'node:url';
 
@@ -54,7 +55,7 @@ export default defineConfig(({ mode }) => {
         test: {
             globals: true,
             environment: 'jsdom',
-            exclude: ['tests/E2E/**'],
+            exclude: [...configDefaults.exclude, 'tests/E2E/**'],
             coverage: {
                 provider: 'v8',
                 reporter: ['text', 'html', 'json-summary', 'lcov'],
