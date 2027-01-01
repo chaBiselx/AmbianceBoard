@@ -4,7 +4,7 @@
 [metadata]
 groups = ["default", "dev"]
 strategy = ["inherit_metadata"]
-lock_version = "4.5.1"
+lock_version = "4.6.0"
 content_hash = "sha256:15a2ca8aa4780cace320ed87454e1b81874acab9e9584eac6656bd31a992c205"
 
 [[metadata.targets]]
@@ -163,7 +163,7 @@ summary = "Distributed Task Queue."
 groups = ["default"]
 dependencies = [
     "celery==5.7.0",
-    "kombu[redis]",
+    "kombu[redis]; extra == \"redis\"",
 ]
 files = [
     {file = "celery-5.7.0-py3-none-any.whl", hash = "sha256:18310a9c919f9029e4735367484d93e6a25cdfd30afdc474622cc263d9b35f6e"},
@@ -259,7 +259,7 @@ summary = "Brings async, event-driven capabilities to Django."
 groups = ["default"]
 dependencies = [
     "channels==4.3.2",
-    "daphne>=4.0.0",
+    "daphne>=4.0.0; extra == \"daphne\"",
 ]
 files = [
     {file = "channels-4.3.2-py3-none-any.whl", hash = "sha256:fef47e9055a603900cf16cef85f050d522d9ac4b3daccf24835bd9580705c176"},
@@ -552,9 +552,9 @@ summary = "Integrated set of Django applications addressing authentication, regi
 groups = ["default"]
 dependencies = [
     "django-allauth==65.23.4",
-    "oauthlib<5,>=4.0.1",
-    "pyjwt[crypto]<3,>=2.0",
-    "requests<3,>=2.0.0",
+    "oauthlib<5,>=4.0.1; extra == \"socialaccount\"",
+    "pyjwt[crypto]<3,>=2.0; extra == \"socialaccount\"",
+    "requests<3,>=2.0.0; extra == \"socialaccount\"",
 ]
 files = [
     {file = "django_allauth-65.23.4-py3-none-any.whl", hash = "sha256:2b555a519c9bcda9d57ae6ed8f04d465475728137a09f01deeb263eac01e7461"},
@@ -691,8 +691,8 @@ summary = "Messaging library for Python."
 groups = ["default"]
 dependencies = [
     "kombu==5.7.0",
-    "packaging==26.3",
-    "redis<9.0.0,>=6.4.0",
+    "packaging==26.3; extra == \"redis\"",
+    "redis<9.0.0,>=6.4.0; extra == \"redis\"",
 ]
 files = [
     {file = "kombu-5.7.0-py3-none-any.whl", hash = "sha256:dede73bff4c89175be382c4203d2f167cf7017c384396ec75c36a1b5678f1587"},
@@ -885,8 +885,8 @@ requires_python = ">=3.9"
 summary = "JSON Web Token implementation in Python"
 groups = ["default"]
 dependencies = [
-    "cryptography>=3.4.0",
-    "pyjwt==2.15.1",
+    "cryptography>=3.4.0; extra == \"crypto\"",
+    "pyjwt<3,==2.15.1,>=2.0",
 ]
 files = [
     {file = "pyjwt-2.15.1-py3-none-any.whl", hash = "sha256:42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193"},
@@ -1018,10 +1018,10 @@ requires_python = ">=3.10"
 summary = "An asynchronous networking framework written in Python"
 groups = ["default"]
 dependencies = [
-    "idna>=2.5",
-    "pyopenssl>=25.3.0",
-    "service-identity>=21.1.0",
-    "twisted==26.10.0",
+    "idna>=2.5; extra == \"tls\"",
+    "pyopenssl>=25.3.0; extra == \"tls\"",
+    "service-identity>=21.1.0; extra == \"tls\"",
+    "twisted==26.10.0,>=22.4",
 ]
 files = [
     {file = "twisted-26.10.0-py3-none-any.whl", hash = "sha256:3732f42af218925a0fe78d6668db55853f7fb532245a89a2669babe7d3000fa8"},
