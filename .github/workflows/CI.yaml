@@ -96,6 +96,48 @@ jobs:
             ambianceboard-front_ci.tar
             ambianceboard-music-labeler_ci.tar
 
+  TrivyScan:
+    needs: BuildDockerCompose
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v7
+
+      - name: Download Docker images
+        uses: actions/download-artifact@v8
+        with:
+          name: docker-image
+
+      - name: Load Docker images
+        run: |
+          docker load -i ambianceboard-back_ci.tar
+          docker load -i ambianceboard-front_ci.tar
+          docker load -i ambianceboard-music-labeler_ci.tar
+
+      - name: Scan backend image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ambianceboard-back:latest
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+
+      - name: Scan frontend image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ambianceboard-front:latest
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+
+      - name: Scan music-labeler image
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: ambianceboard-music-labeler:latest
+          severity: HIGH,CRITICAL
+          exit-code: "1"
+
   TestDockerBack:
     needs: BuildDockerCompose
     # if: ${{ github.event.workflow_run.conclusion == 'success' && github.event_name == 'workflow_run' }}
