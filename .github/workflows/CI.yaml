@@ -103,6 +103,9 @@ jobs:
       actions: read
       contents: read
     steps:
+      - name: Check out repository code
+        uses: actions/checkout@v7
+
       - name: Download Docker images
         uses: actions/download-artifact@v8
         with:
